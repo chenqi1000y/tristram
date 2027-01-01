@@ -1,0 +1,220 @@
+[gd_scene load_steps=18 format=3 uid="uid://nenootw61g0q"]
+
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="1"]
+[ext_resource type="StyleBox" path="res://gui/hero_tooltip_inset.tres" id="2"]
+[ext_resource type="Script" path="res://content/hero/expedition/hero_container.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dulxxyibwrrhu" path="res://content/icons/rank_b_backdrop.png" id="4"]
+[ext_resource type="FontFile" uid="uid://cn6b2vfela4tr" path="res://gui/fonts/PTSerif-Italic.ttf" id="5"]
+[ext_resource type="Material" path="res://content/hero/expedition/rank_gloss_material.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://dqbbqdt4bpx8a" path="res://content/icons/rank_b.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dh82od34mjuai" path="res://content/combat/visuals/bar_4x4.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://r252eq3ivsnx" path="res://content/icons/rank_a.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://dhm074yqwosuc" path="res://content/village/buildings/chest_main_lvl0.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://cvee2hgkxftpk" path="res://content/icons/gold_icon_x2.png" id="11"]
+[ext_resource type="AudioStream" uid="uid://be7lfhd5t2spe" path="res://content/sounds/ui/wing.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://2x2g423iipgp" path="res://content/sounds/coin_01.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://ck4l1xgbsgnwk" path="res://content/sounds/coin_02.wav" id="14"]
+[ext_resource type="AudioStream" uid="uid://b0040jf3glueq" path="res://content/sounds/coin_03.wav" id="15"]
+[ext_resource type="AudioStream" uid="uid://cjey6veyxy7ns" path="res://content/sounds/coin_04.wav" id="16"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v3rpc"]
+random_pitch = 1.22
+random_volume_offset_db = 2.38
+streams_count = 4
+stream_0/stream = ExtResource("13")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("14")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("15")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("16")
+stream_3/weight = 1.0
+
+[node name="HeroContainer" type="PanelContainer"]
+custom_minimum_size = Vector2(520, 115)
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1400.0
+offset_bottom = -965.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+theme_override_styles/panel = ExtResource("2")
+script = ExtResource("3")
+
+[node name="cont" type="Control" parent="."]
+layout_mode = 2
+
+[node name="PortraitBorder" type="Sprite2D" parent="cont"]
+unique_name_in_owner = true
+position = Vector2(-10, -9)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+centered = false
+region_rect = Rect2(0, 0, 25, 13)
+
+[node name="SpriteContainer" type="CenterContainer" parent="cont"]
+custom_minimum_size = Vector2(70, 80)
+layout_mode = 2
+offset_right = 70.0
+offset_bottom = 80.0
+
+[node name="Control" type="Control" parent="cont/SpriteContainer"]
+layout_mode = 2
+
+[node name="SpriteContainer" type="Node2D" parent="cont/SpriteContainer/Control"]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(-5, 6)
+
+[node name="VBoxContainer2" type="Control" parent="cont"]
+layout_mode = 2
+anchors_preset = 0
+offset_left = 74.0
+offset_right = 74.0
+offset_bottom = 80.0
+
+[node name="Control" type="VBoxContainer" parent="cont/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+offset_bottom = 50.0
+theme_override_constants/separation = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="cont/VBoxContainer2/Control"]
+custom_minimum_size = Vector2(175, 0)
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="cont/VBoxContainer2/Control/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+size_flags_vertical = 5
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Alakirdawd"
+vertical_alignment = 2
+
+[node name="TitleLabel" type="Label" parent="cont/VBoxContainer2/Control/VBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596774, 0.564223, 0.537097, 1)
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 14
+text = "The great pretender"
+vertical_alignment = 2
+
+[node name="EventLabel" type="Label" parent="cont/VBoxContainer2/Control"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "fled"
+
+[node name="XP" type="Control" parent="cont/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+anchors_preset = 0
+offset_left = -70.0
+offset_top = 50.0
+offset_right = -70.0
+offset_bottom = 50.0
+
+[node name="RankTexture" type="TextureRect" parent="cont/VBoxContainer2/XP"]
+unique_name_in_owner = true
+z_index = 1
+material = ExtResource("6")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+offset_right = 50.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+texture = ExtResource("7")
+stretch_mode = 5
+
+[node name="ExpBar" type="TextureProgressBar" parent="cont/VBoxContainer2/XP"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(351, 10)
+layout_mode = 2
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 330.0
+offset_bottom = 30.0
+size_flags_vertical = 4
+step = 0.01
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("8")
+texture_progress = ExtResource("8")
+tint_under = Color(0.0443549, 0.0443549, 0.0443549, 1)
+tint_over = Color(1, 1, 1, 0.122)
+tint_progress = Color(0.216774, 0.284903, 0.387097, 1)
+
+[node name="FutureRankTexture" type="TextureRect" parent="cont/VBoxContainer2/XP"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.65, 0.65, 0.65, 1)
+z_index = 1
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+offset_left = 369.0
+offset_right = 419.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+texture = ExtResource("9")
+stretch_mode = 5
+
+[node name="GoldParent" type="Control" parent="cont"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+anchors_preset = 0
+offset_left = 432.0
+offset_top = 1.0
+offset_right = 507.0
+offset_bottom = 106.0
+
+[node name="ChestShadow" type="Sprite2D" parent="cont/GoldParent"]
+modulate = Color(0, 0, 0, 0.611)
+position = Vector2(45, 61)
+scale = Vector2(1.10526, 1.10526)
+texture = ExtResource("10")
+
+[node name="Chest" type="Sprite2D" parent="cont/GoldParent"]
+position = Vector2(45, 60)
+texture = ExtResource("10")
+
+[node name="Gold" type="Label" parent="cont/GoldParent"]
+unique_name_in_owner = true
+modulate = Color(1, 0.904332, 0.671798, 1)
+layout_mode = 0
+offset_left = -2.0
+offset_top = 76.0
+offset_right = 52.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 19
+text = "100"
+horizontal_alignment = 2
+
+[node name="GoldSource" type="Marker2D" parent="cont/GoldParent"]
+unique_name_in_owner = true
+position = Vector2(44.5, 57)
+
+[node name="GoldIconX2" type="Sprite2D" parent="cont/GoldParent"]
+position = Vector2(63, 89)
+texture = ExtResource("11")
+
+[node name="DieSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12")
+pitch_scale = 1.58
+bus = &"UI"
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_v3rpc")
+volume_db = 7.429
+bus = &"UI"

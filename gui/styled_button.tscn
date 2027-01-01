@@ -1,0 +1,74 @@
+[gd_scene load_steps=6 format=3 uid="uid://bu1jc25xqe1l7"]
+
+[ext_resource type="Texture2D" uid="uid://bo3le8svee2kg" path="res://gui/icons/ui_xxs_brighter.png" id="1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ddds"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2y1xi"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("1")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 21.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1.2, 1.2, 1.2, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sjraj"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("1")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 21.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1.3, 1.3, 1.3, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ux570"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("1")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 21.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="CloseButton" type="Button"]
+auto_translate_mode = 1
+modulate = Color(1.1, 1.1, 1.1, 1)
+custom_minimum_size = Vector2(400, 50)
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.834677, 0.78915, 0.75121, 1)
+theme_override_colors/font_pressed_color = Color(0.834677, 0.78915, 0.75121, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1ddds")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2y1xi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sjraj")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ux570")
+text = "Close"

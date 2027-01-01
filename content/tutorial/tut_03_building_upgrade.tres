@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TutorialData" load_steps=3 format=3 uid="uid://dg7vinvcdx4pu"]
+
+[ext_resource type="Script" path="res://content/tutorial/tutorial_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cb2x4ys2aiqwp" path="res://content/tutorial/tut_03.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+tutorial_id = "tutorial_upgrade_buildings"
+title = "Upgrading Buildings"
+content = "You can upgrade buildings by interacting with them when you have the needed amount of gold.
+Upgraded buildings will allow your heroes to improve their gear. You'll earn some gold by taxing each purchase."
+texture = ExtResource("2")

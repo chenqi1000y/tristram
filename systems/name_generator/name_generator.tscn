@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://grku0flses4v"]
+
+[ext_resource type="Script" path="res://systems/name_generator/name_generator.gd" id="1"]
+
+[node name="NameGenerator" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,144 @@
+[gd_scene load_steps=16 format=3 uid="uid://tkdsia2dmx36"]
+
+[ext_resource type="Script" path="res://content/combat/impacts/healer_attack_vfx.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cvhxnbc3oft8h" path="res://content/combat/effects/spotlight_8.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b5oceb5x75tpm" path="res://content/usable/particles.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dt3t7uahbgm0r" path="res://content/combat/effects/random_selection.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://s73eaq56mt7p" path="res://content/combat/effects/spotlight_7.png" id="5"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ldas0"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_omdmj"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_lynp6"]
+offsets = PackedFloat32Array(0, 0.0754717, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g0cls"]
+gradient = SubResource("Gradient_lynp6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_40bf8"]
+lifetime_randomness = 0.5
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 8, 1)
+spread = 180.0
+initial_velocity_min = 11.1
+initial_velocity_max = 16.8
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 0.465
+radial_velocity_min = -31.01
+radial_velocity_max = 20.0
+gravity = Vector3(0, -60, 0)
+color_ramp = SubResource("GradientTexture1D_g0cls")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+turbulence_noise_scale = 8.45
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_o7b3y"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_vjaqn"]
+offsets = PackedFloat32Array(0, 0.0754717, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_le37t"]
+gradient = SubResource("Gradient_vjaqn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nw4vp"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+spread = 0.0
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = -2.23517e-05
+gravity = Vector3(0, 0, 0)
+scale_min = 0.1
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_le37t")
+anim_offset_max = 1.0
+turbulence_noise_scale = 8.45
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wbqex"]
+blend_mode = 1
+
+[node name="ImpactEffect" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+offset = Vector2(0, -30)
+
+[node name="Caster" type="Node2D" parent="."]
+position = Vector2(16, -23)
+
+[node name="Origin" type="Sprite2D" parent="Caster"]
+modulate = Color(1.3, 1, 0.5, 1)
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_ldas0")
+scale = Vector2(0.515625, 0.515625)
+texture = ExtResource("2")
+
+[node name="Impact" type="GPUParticles2D" parent="Caster"]
+modulate = Color(1, 0.822428, 0.431394, 1)
+material = SubResource("CanvasItemMaterial_omdmj")
+scale = Vector2(2, 2)
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_40bf8")
+texture = ExtResource("3")
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.7
+local_coords = true
+trail_lifetime = 0.8
+
+[node name="TargetPosition" type="Node2D" parent="."]
+
+[node name="Impact" type="GPUParticles2D" parent="TargetPosition"]
+modulate = Color(1, 0.822428, 0.431394, 1)
+material = SubResource("CanvasItemMaterial_omdmj")
+scale = Vector2(2, 2)
+emitting = false
+amount = 60
+process_material = SubResource("ParticleProcessMaterial_40bf8")
+texture = ExtResource("3")
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.7
+local_coords = true
+trail_lifetime = 0.8
+
+[node name="ImpactCorona" type="GPUParticles2D" parent="TargetPosition"]
+modulate = Color(1, 0.822428, 0.431394, 1)
+material = SubResource("CanvasItemMaterial_o7b3y")
+emitting = false
+amount = 3
+process_material = SubResource("ParticleProcessMaterial_nw4vp")
+texture = ExtResource("4")
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9
+local_coords = true
+trail_lifetime = 0.8
+
+[node name="Spotlight" type="Sprite2D" parent="TargetPosition"]
+modulate = Color(1.3, 1, 0.5, 1)
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_wbqex")
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("5")

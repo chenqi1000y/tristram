@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TutorialData" load_steps=3 format=3 uid="uid://bw7nygqr4agax"]
+
+[ext_resource type="Script" path="res://content/tutorial/tutorial_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://76sigbuir24i" path="res://content/tutorial/tut_04.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+tutorial_id = "tutorial_runs"
+title = "Dungeon Runs"
+content = "Heroes will navigate the dungeons on their own.
+They will level up and keep going while everything is fine.
+When things turn sour, they might die or decide to flee. 
+When they slay the boss of the 3rd level, the dungeon is finally pacified."
+texture = ExtResource("2")

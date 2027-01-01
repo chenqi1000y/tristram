@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://ov5fdboda18x"]
+
+[ext_resource type="SpriteFrames" uid="uid://bfjrbrkkt0bye" path="res://content/dungeon/gold/coin_in_air_spriteframes.tres" id="1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7sfcr"]
+radius = 1.0
+
+[sub_resource type="Shader" id="Shader_ilah7"]
+code = "shader_type canvas_item;
+
+uniform vec4 shine_color : source_color = vec4(1.0);
+uniform float shine_speed : hint_range(0.0, 10.0, 0.1) = 1.0;
+uniform float shine_size : hint_range(0.01, 1.0, 0.01) = 0.01;
+
+varying flat vec4 modulate;
+void vertex() {
+	modulate = COLOR;
+}
+//COLOR.r*10.0+
+void fragment() {
+	float shine = smoothstep(0.7,1.0 - shine_size * 0.5, 0.5 + 0.5 * sin((COLOR.r*2.0) + (modulate.r*10.0) + UV.x - UV.y + TIME * shine_speed));
+	COLOR = texture(TEXTURE, UV);
+	COLOR.rgb = mix(COLOR.rgb, shine_color.rgb, shine * shine_color.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t78bk"]
+shader = SubResource("Shader_ilah7")
+shader_parameter/shine_color = Color(1, 0.929557, 0.729118, 1)
+shader_parameter/shine_speed = 6.0
+shader_parameter/shine_size = 0.01
+
+[node name="Coin" type="RigidBody2D"]
+scale = Vector2(0.25, 0.25)
+collision_layer = 512
+collision_mask = 0
+continuous_cd = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_7sfcr")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_t78bk")
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("1")
+autoplay = "default"
+frame_progress = 0.284859

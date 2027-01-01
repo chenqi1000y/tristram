@@ -1,0 +1,17 @@
+# Godot 4.x
+.godot/
+*.import
+export_presets.cfg
+
+# GDRE 逆向中间产物（原始加密 .gdc，源码 .gd 已还原，无需提交）
+.autoconverted/
+.autoconverted.zip
+gdre_export.log
+
+# 系统/临时
+.DS_Store
+Thumbs.db
+*.tmp
+
+# 启动脚本保留（用户自己加的）
+# 运行游戏.bat / 启动游戏.bat 保留

@@ -1,0 +1,585 @@
+[gd_scene load_steps=60 format=3 uid="uid://du5todcd06ckd"]
+
+[ext_resource type="Script" path="res://stages/village/village_stage.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dfx4erm1adfn2" path="res://content/village/village_back.png" id="2"]
+[ext_resource type="Shader" path="res://content/village/wind_pixel_perfect_displace.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://cjvf1epus4qwr" path="res://content/village/village_mid.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://dkauyabdjjnxh" path="res://content/village/Village.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://bynyqha4khsxe" path="res://content/village/leaf.png" id="6"]
+[ext_resource type="Script" path="res://stages/village/camera_2d.gd" id="7"]
+[ext_resource type="Script" path="res://stages/village/CamScreenshake.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://bx2x60xx0k0uu" path="res://content/village/village_fg_parallaxe.png" id="9"]
+[ext_resource type="Shader" path="res://content/village/color_correction_gradient.gdshader" id="10"]
+[ext_resource type="Script" path="res://stages/village/SpeechboxManager.gd" id="11"]
+[ext_resource type="Script" path="res://content/hero/village_hero/hero_tooltip_manager.gd" id="12"]
+[ext_resource type="PackedScene" uid="uid://ctbm3g127g53r" path="res://content/usable/usable_tooltip.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://khuvh1cna6br" path="res://gui/speed_control.tscn" id="14"]
+[ext_resource type="Texture2D" uid="uid://boxf3g32hmral" path="res://content/village/village.png" id="15"]
+[ext_resource type="Script" path="res://stages/village/circular_fade.gd" id="16"]
+[ext_resource type="StyleBox" uid="uid://bmyinn8srl4qb" path="res://gui/hero_tooltip_box.tres" id="17"]
+[ext_resource type="Texture2D" uid="uid://cb8dhl6djk385" path="res://gui/icons/saved.png" id="18"]
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="19"]
+[ext_resource type="PackedScene" uid="uid://dj7rrjqlsijuc" path="res://stages/village/cheat_panel.tscn" id="20"]
+
+[sub_resource type="Gradient" id="Gradient_ltyy6"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.346038, 0.415245, 0.479839, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gb7e3"]
+gradient = SubResource("Gradient_ltyy6")
+width = 108
+height = 8
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Shader" id="Shader_j4kot"]
+code = "shader_type canvas_item;
+uniform sampler2D noise_texture: repeat_enable, filter_linear;
+uniform float density: hint_range(0.0, 1.0) = 0.25;
+uniform vec2 speed = vec2(0.02, 0.01);
+uniform vec2 speed2 = vec2(0.02, 0.01);
+uniform float speed_multi = 0.3;
+
+uniform sampler2D fog_gradient: filter_nearest;
+
+void fragment() {
+	float size_x = float(textureSize(TEXTURE, 0).x);
+	float size_y = float(textureSize(TEXTURE, 0).y);
+	vec2 grid_uv = vec2(floor(UV.x*size_x)/size_x, floor(UV.y*size_y)/size_y);
+	vec2 uv3 = grid_uv*0.3 - speed*0.2*speed_multi * TIME;
+	float noise_detail2 = texture(noise_texture, uv3).g*0.05;
+	vec2 uv2 = grid_uv + speed*0.2*speed_multi * TIME;
+	float noise_detail = texture(noise_texture, uv2+noise_detail2).g*0.02;
+
+	vec2 uv = grid_uv + speed * TIME*speed_multi;
+	float noise = texture(noise_texture, uv+noise_detail).r;
+	vec2 uv_a = grid_uv + speed2 * TIME*speed_multi;
+	float noise2 = texture(noise_texture, uv_a+noise_detail2).r;
+	COLOR.a *= texture(fog_gradient, vec2((noise * (0.85+noise2*0.15)) * density, 0.0)).r;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_xrqn6"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4gc1t"]
+gradient = SubResource("Gradient_xrqn6")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q01ka"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uh5r1"]
+height = 128
+seamless = true
+noise = SubResource("FastNoiseLite_q01ka")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ixxu3"]
+shader = SubResource("Shader_j4kot")
+shader_parameter/density = 0.868
+shader_parameter/speed = Vector2(0.05, 0.01)
+shader_parameter/speed2 = Vector2(-0.023, -0.02)
+shader_parameter/speed_multi = 0.3
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_uh5r1")
+shader_parameter/fog_gradient = SubResource("GradientTexture1D_4gc1t")
+
+[sub_resource type="Gradient" id="Gradient_il6m3"]
+offsets = PackedFloat32Array(0.315254, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eyktn"]
+gradient = SubResource("Gradient_il6m3")
+width = 1040
+height = 545
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_12qhn"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_j1kqj"]
+gradient = SubResource("Gradient_12qhn")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y38h1"]
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5tkgv"]
+seamless = true
+noise = SubResource("FastNoiseLite_y38h1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jewf0"]
+shader = ExtResource("3")
+shader_parameter/speed = Vector2(0.1, 0.01)
+shader_parameter/speed2 = Vector2(0.02, 0.01)
+shader_parameter/speed_multi = 0.2
+shader_parameter/displace_amount = 1.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_5tkgv")
+shader_parameter/noise_mask = SubResource("GradientTexture2D_j1kqj")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nonmv"]
+particles_animation = true
+particles_anim_h_frames = 15
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_op5xi"]
+offsets = PackedFloat32Array(0, 0.23622, 0.776903, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1cer4"]
+gradient = SubResource("Gradient_op5xi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ar3j0"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(500, 300, 1)
+direction = Vector3(1, 0.2, 0)
+spread = 10.0
+initial_velocity_min = 61.05
+initial_velocity_max = 105.9
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 5.0
+linear_accel_max = 20.0
+scale_min = 0.7
+color = Color(0.513226, 0.596774, 0.50129, 1)
+color_ramp = SubResource("GradientTexture1D_1cer4")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.05
+
+[sub_resource type="Gradient" id="Gradient_85ui2"]
+offsets = PackedFloat32Array(0, 0.160305, 0.78626, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.114315, 0.121028, 0.181452, 1, 0.79, 0.786708, 0.5925, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7cq26"]
+gradient = SubResource("Gradient_85ui2")
+
+[sub_resource type="Environment" id="Environment_n6ean"]
+background_mode = 3
+ambient_light_source = 2
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 0.0
+glow_normalized = true
+glow_intensity = 1.0
+glow_strength = 1.29
+glow_blend_mode = 1
+adjustment_color_correction = SubResource("GradientTexture1D_7cq26")
+
+[sub_resource type="Shader" id="Shader_djvre"]
+code = "shader_type canvas_item;
+uniform sampler2D noise_texture: repeat_enable, filter_linear;
+uniform float density: hint_range(0.0, 1.0) = 0.25;
+uniform vec2 speed = vec2(0.02, 0.01);
+uniform vec2 speed2 = vec2(0.02, 0.01);
+uniform float speed_multi = 0.3;
+
+uniform sampler2D fog_gradient: filter_nearest;
+
+void fragment() {
+	float size_x = float(textureSize(TEXTURE, 0).x);
+	float size_y = float(textureSize(TEXTURE, 0).y);
+	vec2 grid_uv = vec2(floor(UV.x*size_x)/size_x, floor(UV.y*size_y)/size_y);
+	vec2 uv3 = grid_uv*0.3 - speed*0.2*speed_multi * TIME;
+	float noise_detail2 = texture(noise_texture, uv3).g*0.05;
+	vec2 uv2 = grid_uv + speed*0.2*speed_multi * TIME;
+	float noise_detail = texture(noise_texture, uv2+noise_detail2).g*0.02;
+
+	vec2 uv = grid_uv + speed * TIME*speed_multi;
+	float noise = texture(noise_texture, uv+noise_detail).r;
+	vec2 uv_a = grid_uv + speed2 * TIME*speed_multi;
+	float noise2 = texture(noise_texture, uv_a+noise_detail2).r;
+	COLOR.a *= texture(fog_gradient, vec2((noise * (0.85+noise2*0.15)) * density, 0.0)).r;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_bv0pt"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q5y3l"]
+gradient = SubResource("Gradient_bv0pt")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hd88v"]
+seamless = true
+noise = SubResource("FastNoiseLite_q01ka")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vratb"]
+shader = SubResource("Shader_djvre")
+shader_parameter/density = 0.4
+shader_parameter/speed = Vector2(0, 0.01)
+shader_parameter/speed2 = Vector2(-0.023, -0.02)
+shader_parameter/speed_multi = 0.3
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_hd88v")
+shader_parameter/fog_gradient = SubResource("GradientTexture1D_q5y3l")
+
+[sub_resource type="Gradient" id="Gradient_vwgha"]
+offsets = PackedFloat32Array(0.576271, 0.908475)
+colors = PackedColorArray(1, 1, 1, 0.2, 1, 0.2035, 0.19, 0.882353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ks53l"]
+gradient = SubResource("Gradient_vwgha")
+width = 1040
+height = 545
+
+[sub_resource type="Gradient" id="Gradient_igwoj"]
+offsets = PackedFloat32Array(0, 0.160305, 0.78626, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.114315, 0.121028, 0.181452, 1, 0.79, 0.786708, 0.5925, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6wak1"]
+gradient = SubResource("Gradient_igwoj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4y8s"]
+shader = ExtResource("10")
+shader_parameter/color_gradient_amount = 0.2
+shader_parameter/color_gradient = SubResource("GradientTexture1D_6wak1")
+
+[sub_resource type="Shader" id="Shader_0luwy"]
+code = "shader_type canvas_item;
+
+uniform float vignette_intensity = 0.4;
+uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
+uniform vec4 vignette_rgb : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+
+float vignette(vec2 uv){
+	uv *= 1.0 - uv.xy;
+	float vignette = uv.x * uv.y * 15.0;
+	return pow(vignette, vignette_intensity * vignette_opacity);
+}
+
+void fragment(){
+	vec4 color = texture(SCREEN_TEXTURE, SCREEN_UV);
+	vec4 text = texture(TEXTURE, UV);
+
+	text.rgba *= (vignette_rgb.rgba);
+	text.rgba *= (1.0 - vignette(UV));
+
+	COLOR *= vec4((text.rgb)*color.rgb,text.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wef5e"]
+shader = SubResource("Shader_0luwy")
+shader_parameter/vignette_intensity = 1.415
+shader_parameter/vignette_opacity = 1.0
+shader_parameter/vignette_rgb = Color(0, 0.0666666, 1, 0.521569)
+
+[sub_resource type="Gradient" id="Gradient_qo7m7"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8mfla"]
+gradient = SubResource("Gradient_qo7m7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drtmn"]
+shader = SubResource("Shader_0luwy")
+shader_parameter/vignette_intensity = 0.22
+shader_parameter/vignette_opacity = 1.0
+shader_parameter/vignette_rgb = Color(0.0113476, 0, 0.217742, 1)
+
+[sub_resource type="Shader" id="Shader_5pk57"]
+code = "shader_type canvas_item;
+
+uniform float offsetStrength : hint_range(0, 1);
+uniform float fadeAmount : hint_range(0, 1) = 1;
+uniform float fadeSmoothing : hint_range(0, 1) = 0.5;
+uniform vec4 fadeColor : source_color;
+uniform vec2 offset = vec2(0.5, 0.5);
+uniform vec2 tiling = vec2(1.0, 1.0);
+
+uniform float hypotenuse = 0.707;
+
+
+void fragment() {
+	vec4 fadeMask = fadeColor;
+	vec2 center = UV * tiling - offset;
+	float fadeDistance = length(center);
+	float invertedFadeAmount = 1.0 - fadeAmount;
+	float remappedFade = invertedFadeAmount * (invertedFadeAmount * hypotenuse + fadeSmoothing) - fadeSmoothing;
+	fadeMask.a = smoothstep(0.0, 1.0 * fadeSmoothing, fadeDistance - remappedFade);
+	COLOR = fadeMask;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uqus3"]
+shader = SubResource("Shader_5pk57")
+shader_parameter/offsetStrength = 0.0
+shader_parameter/fadeAmount = 0.0
+shader_parameter/fadeSmoothing = 0.148
+shader_parameter/fadeColor = null
+shader_parameter/offset = Vector2(0.5, 0.5)
+shader_parameter/tiling = Vector2(1, 1)
+shader_parameter/hypotenuse = 0.707
+
+[node name="VillageStage" type="Node"]
+script = ExtResource("1")
+
+[node name="ParallaxSky" type="Parallax2D" parent="."]
+texture_filter = 1
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(755.29, 744.54)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxSky"]
+z_index = -5
+position = Vector2(0, -336.565)
+scale = Vector2(10, 20)
+texture = SubResource("GradientTexture2D_gb7e3")
+
+[node name="ParallaxBackLayer" type="Parallax2D" parent="."]
+texture_filter = 1
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(655.2, 428.365)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackLayer"]
+z_index = -5
+texture = ExtResource("2")
+
+[node name="Fog3" type="Sprite2D" parent="ParallaxBackLayer"]
+z_index = -5
+material = SubResource("ShaderMaterial_ixxu3")
+position = Vector2(-521, -295.725)
+scale = Vector2(0.994231, 0.368807)
+texture = SubResource("GradientTexture2D_eyktn")
+centered = false
+
+[node name="ParallaxMidLayer" type="Parallax2D" parent="."]
+texture_filter = 1
+scroll_scale = Vector2(0.9, 0.9)
+scroll_offset = Vector2(450, 289.46)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxMidLayer"]
+z_index = -4
+material = SubResource("ShaderMaterial_jewf0")
+texture = ExtResource("4")
+
+[node name="w" type="Sprite2D" parent="ParallaxMidLayer"]
+modulate = Color(1, 1, 1, 0.313726)
+z_index = -4
+material = SubResource("ShaderMaterial_ixxu3")
+position = Vector2(-518, -251)
+scale = Vector2(0.994231, 0.368807)
+texture = SubResource("GradientTexture2D_eyktn")
+centered = false
+
+[node name="Village" parent="." node_paths=PackedStringArray("saved_box") instance=ExtResource("5")]
+saved_box = NodePath("../UI/Saved")
+
+[node name="CameraMarkerVillage" type="Marker2D" parent="Village"]
+unique_name_in_owner = true
+position = Vector2(466, 171)
+
+[node name="Leaves" type="GPUParticles2D" parent="Village"]
+material = SubResource("CanvasItemMaterial_nonmv")
+position = Vector2(437, 280)
+amount = 130
+process_material = SubResource("ParticleProcessMaterial_ar3j0")
+texture = ExtResource("6")
+lifetime = 8.0
+preprocess = 8.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(380.5, 267)
+zoom = Vector2(3, 3)
+limit_left = 0
+limit_right = 898
+limit_bottom = 472
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+script = ExtResource("7")
+
+[node name="Screenshake" type="Node" parent="Camera2D"]
+script = ExtResource("8")
+
+[node name="Frequency" type="Timer" parent="Camera2D/Screenshake"]
+
+[node name="Duration" type="Timer" parent="Camera2D/Screenshake"]
+one_shot = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_n6ean")
+
+[node name="ParallaxFront" type="Parallax2D" parent="."]
+z_index = 2
+texture_filter = 1
+scroll_scale = Vector2(1.8, 1.8)
+scroll_offset = Vector2(-90, 0)
+
+[node name="Fog" type="Sprite2D" parent="ParallaxFront"]
+material = SubResource("ShaderMaterial_vratb")
+position = Vector2(-450, -242)
+scale = Vector2(1.12692, 1.06605)
+texture = SubResource("GradientTexture2D_ks53l")
+centered = false
+
+[node name="VillageFgParallaxe" type="Sprite2D" parent="ParallaxFront"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-43, -19)
+rotation = 0.395334
+texture = ExtResource("9")
+
+[node name="VillageFgParallaxe3" type="Sprite2D" parent="ParallaxFront"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(336, 16)
+rotation = -0.546931
+texture = ExtResource("9")
+flip_h = true
+
+[node name="VillageFgParallaxe4" type="Sprite2D" parent="ParallaxFront"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(212, 114)
+rotation = 1.45615
+scale = Vector2(0.574, 0.574)
+texture = ExtResource("9")
+flip_h = true
+flip_v = true
+
+[node name="VillageFgParallaxe5" type="Sprite2D" parent="ParallaxFront"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(577, 227)
+rotation = 2.13858
+scale = Vector2(0.765, 0.765)
+texture = ExtResource("9")
+flip_v = true
+
+[node name="VillageFgParallaxe2" type="Sprite2D" parent="ParallaxFront"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-150, 215)
+rotation = 0.126288
+scale = Vector2(0.800138, 0.800138)
+texture = ExtResource("9")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(1, 0.916, 0.82, 1)
+
+[node name="VignetteEffect" type="CanvasLayer" parent="."]
+
+[node name="ColorCorrection" type="ColorRect" parent="VignetteEffect"]
+auto_translate_mode = 1
+material = SubResource("ShaderMaterial_o4y8s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0806451, 0.0806451, 0.0806451, 1)
+
+[node name="Vignette" type="TextureRect" parent="VignetteEffect"]
+material = SubResource("ShaderMaterial_wef5e")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_8mfla")
+
+[node name="VignetteDark" type="TextureRect" parent="VignetteEffect"]
+auto_translate_mode = 1
+material = SubResource("ShaderMaterial_drtmn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_8mfla")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="SpeechboxManager" type="Node2D" parent="UI"]
+y_sort_enabled = true
+script = ExtResource("11")
+
+[node name="tooltip_manager" type="Node2D" parent="UI"]
+y_sort_enabled = true
+script = ExtResource("12")
+
+[node name="UsableTooltip" parent="UI" instance=ExtResource("13")]
+visible = false
+position = Vector2(245, 353)
+
+[node name="PopupContainer" type="CenterContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SpeedControl" parent="UI" instance=ExtResource("14")]
+
+[node name="CircularFade" type="TextureRect" parent="UI"]
+material = SubResource("ShaderMaterial_uqus3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -640.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15")
+script = ExtResource("16")
+
+[node name="BlackFade" type="ColorRect" parent="UI"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+visible = false
+z_index = 50
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Saved" type="PanelContainer" parent="UI"]
+modulate = Color(1, 1, 1, 0)
+z_index = 55
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.0
+offset_top = 8.0
+offset_right = 137.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("17")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Saved"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Saved/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/Saved/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("18")
+
+[node name="Label" type="Label" parent="UI/Saved/MarginContainer/HBoxContainer"]
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("19")
+theme_override_font_sizes/font_size = 20
+text = "Game progress saved!"
+vertical_alignment = 1
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+
+[node name="CheatPanel" parent="Canvas" instance=ExtResource("20")]
+visible = false

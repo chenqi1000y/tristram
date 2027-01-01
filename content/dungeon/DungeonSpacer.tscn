@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="Control2" type="Control"]
+auto_translate_mode = 1
+layout_mode = 3
+anchors_preset = 0
+size_flags_vertical = 3

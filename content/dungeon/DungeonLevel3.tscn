@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c5wod2axaqop8"]
+
+[ext_resource type="PackedScene" uid="uid://d34whq6fl4uh0" path="res://content/dungeon/DungeonLevel.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://bcchviksenagi" path="res://content/dungeon/dungeon_3.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://e71hucxr6a8m" path="res://content/dungeon/dungeon_3_start_down_back.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://c7mpq25vdfbq8" path="res://content/dungeon/dungeon_3_start_down_front.png" id="4"]
+
+[node name="DungeonLevel3" instance=ExtResource("1")]
+level = 2
+
+[node name="DungeonBG" parent="DungeonBase/VisualsBG" index="0"]
+texture = ExtResource("2")
+
+[node name="Dungeon2StartDownBack" parent="DungeonBase" index="2"]
+texture = ExtResource("3")
+
+[node name="Dungeon2StartDownFront" parent="DungeonBase" index="4"]
+visible = false
+texture = ExtResource("4")
+
+[node name="VisualsFG" parent="DungeonBase" index="5"]
+visible = false

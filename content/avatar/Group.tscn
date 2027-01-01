@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ct6ddh64oyn6r"]
+
+[ext_resource type="Script" path="res://content/avatar/Group.gd" id="1"]
+
+[node name="Group" type="Node2D"]
+script = ExtResource("1")

@@ -1,0 +1,162 @@
+[gd_scene load_steps=11 format=3 uid="uid://b5veaym7js4ei"]
+
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="1"]
+[ext_resource type="StyleBox" path="res://gui/hero_tooltip_box_big.tres" id="2"]
+[ext_resource type="Script" path="res://content/hero/expedition/expedition_summary.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://cdpsvmnktkfse" path="res://content/hero/expedition/PartyContainer.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://nenootw61g0q" path="res://content/hero/expedition/HeroContainer.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://bu1jc25xqe1l7" path="res://gui/styled_button.tscn" id="6"]
+[ext_resource type="AudioStream" uid="uid://dguac3gm6ugxr" path="res://content/sounds/ui/ui_scorescreenOpen.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://c1q1ib3el0mm5" path="res://content/sounds/ui/ui_GroupDone.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://cnerh42vrlor3" path="res://content/sounds/skeleton (2).wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://batysnasxblgd" path="res://content/sounds/ui/ui_skipScoreCount.wav" id="10"]
+
+[node name="ExpeditionSummary" type="PanelContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -164.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1")
+theme_override_styles/panel = ExtResource("2")
+script = ExtResource("3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 40
+text = "Expedition Summary"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Parties" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PartyContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties" instance=ExtResource("4")]
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer2_MarginContainer_HeroList#HeroContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer/MarginContainer/VBoxContainer/HeroList" index="0" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer2_MarginContainer_HeroList#HeroContainer2" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer/MarginContainer/VBoxContainer/HeroList" index="1" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer2_MarginContainer_HeroList#HeroContainer3" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer/MarginContainer/VBoxContainer/HeroList" index="2" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer2_MarginContainer_HeroList#HeroContainer4" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer/MarginContainer/VBoxContainer/HeroList" index="3" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer2_MarginContainer_HeroList#HeroContainer5" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer/MarginContainer/VBoxContainer/HeroList" index="4" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="PartyContainer2" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties" instance=ExtResource("4")]
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer_MarginContainer_HeroList#HeroContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer2/MarginContainer/VBoxContainer/HeroList" index="0" instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer_MarginContainer_HeroList#HeroContainer2" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer2/MarginContainer/VBoxContainer/HeroList" index="1" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer_MarginContainer_HeroList#HeroContainer3" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer2/MarginContainer/VBoxContainer/HeroList" index="2" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer_MarginContainer_HeroList#HeroContainer4" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer2/MarginContainer/VBoxContainer/HeroList" index="3" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer_MarginContainer_HeroList#HeroContainer5" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer2/MarginContainer/VBoxContainer/HeroList" index="4" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="PartyContainer3" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties" instance=ExtResource("4")]
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer3_MarginContainer_HeroList#HeroContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer3/MarginContainer/VBoxContainer/HeroList" index="0" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer3_MarginContainer_HeroList#HeroContainer2" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer3/MarginContainer/VBoxContainer/HeroList" index="1" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer3_MarginContainer_HeroList#HeroContainer3" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer3/MarginContainer/VBoxContainer/HeroList" index="2" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer3_MarginContainer_HeroList#HeroContainer4" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer3/MarginContainer/VBoxContainer/HeroList" index="3" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MarginContainer_VBoxContainer_ScrollContainer_Parties_PartyContainer3_MarginContainer_HeroList#HeroContainer5" parent="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer3/MarginContainer/VBoxContainer/HeroList" index="4" instance=ExtResource("5")]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="CloseButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="InitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7")
+volume_db = -6.09
+bus = &"UI"
+
+[node name="GroupDoneSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8")
+bus = &"UI"
+
+[node name="GroupDiedSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9")
+volume_db = -4.216
+pitch_scale = 1.2
+bus = &"UI"
+
+[node name="SkipScoreSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10")
+volume_db = -8.432
+bus = &"UI"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer2"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/Parties/PartyContainer3"]

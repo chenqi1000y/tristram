@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://lwyrnv47xpf2"]
+
+[ext_resource type="Texture2D" uid="uid://74lwqpgsvjxu" path="res://content/village/buildings/tavern_table.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://73uofju1qmjy" path="res://content/village/buildings/tavern_table_shadow.png" id="2"]
+
+[node name="TavernTable" type="Node2D"]
+
+[node name="TavernTable" type="Sprite2D" parent="."]
+position = Vector2(-18, -12)
+texture = ExtResource("1")
+centered = false
+
+[node name="TavernTable2" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-18, -12)
+texture = ExtResource("2")
+centered = false

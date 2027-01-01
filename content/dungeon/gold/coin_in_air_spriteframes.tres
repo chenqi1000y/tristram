@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3 uid="uid://bfjrbrkkt0bye"]
+
+[ext_resource type="Texture2D" uid="uid://bvi06w3mt1qvu" path="res://content/dungeon/gold/gold_in_air.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v51gn"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sie0v"]
+atlas = ExtResource("1")
+region = Rect2(2, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2af1"]
+atlas = ExtResource("1")
+region = Rect2(4, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8g1h"]
+atlas = ExtResource("1")
+region = Rect2(6, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03oo3"]
+atlas = ExtResource("1")
+region = Rect2(8, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ujuk"]
+atlas = ExtResource("1")
+region = Rect2(10, 0, 2, 2)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v51gn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sie0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2af1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8g1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03oo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ujuk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

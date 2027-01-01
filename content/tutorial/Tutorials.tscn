@@ -1,0 +1,108 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkvs0m3h1862x"]
+
+[sub_resource type="GDScript" id="GDScript_inhnv"]
+script/source = "extends Control
+
+const tutorialScenes := {
+}
+
+var tutorials := {}
+var currentTutorial:Tutorial = null
+var active := false
+
+func clear():
+	for c in get_children():
+		c.queue_free()
+	currentTutorial = null
+	tutorials.clear()
+	
+func addIfOpen(tutorialParent, id:String):
+	if not tutorialScenes.has(id):
+		Logger.error(\"tutorial id is unknown\", \"Tutorials.addIfOpen\", id)
+		return
+	
+	if GameWorld.tutorialStages.get(id, 0) < CONST.TUTORIAL_TIMEDOUT:
+		addTutorial(tutorialParent, id)
+		
+func addTutorial(tutorialParent, id):
+	Logger.info(\"adding tutorial \" + id)
+	GameWorld.tutorialStages[id] = CONST.TUTORIAL_LISTENING
+	var tut = tutorialScenes.get(id).instantiate()
+	tut.id = id
+	tut.tutorialParent = tutorialParent
+	tutorials[id] = tut
+	add_child(tut)
+
+func _process(delta):
+	if not active:
+		return
+	
+	if currentTutorial == null:
+		if GameWorld.paused:
+			return
+		for tutId in tutorials.duplicate():
+#			if GameWorld.tutorialStages[tutId] != CONST.TUTORIAL_LISTENING:
+#				not needed, as moved in tutorials are erased from tutorials array
+#				continue
+			
+			var tut = tutorials[tutId]
+			
+			if tut.listeningDelay >= 0.0:
+				tut.listeningDelay -= delta
+				continue
+			
+			tut.process_confirm(delta)
+			if tut.confirmed:
+				Logger.info(\"confirmed tutorial before appearing \" + tut.id)
+				GameWorld.tutorialStages[tut.id] = CONST.TUTORIAL_CONFIRMED
+				GameWorld.persistTutorialStages()
+				tutorials.erase(tut.id)
+				tut.queue_free()
+			else:
+				if tut.triggered or tut.process_trigger(delta):
+					Logger.info(\"triggered tutorial \" + tut.id)
+					tut.moveIn()
+					currentTutorial = tut
+					
+					# needs to happen here, so it isn't considered in this loop anymore
+					tutorials.erase(currentTutorial.id)
+					GameWorld.tutorialStages[tut.id] = CONST.TUTORIAL_DISPLAYING
+					return
+	else:
+		if currentTutorial.isFullscreen:
+			if currentTutorial.confirmed:
+				currentTutorialConfirmed()
+		elif not GameWorld.paused:
+			if currentTutorial.moveOutAfter > 0.0:
+				currentTutorial.moveOutAfter -= delta
+				if currentTutorial.confirmed:
+					currentTutorialConfirmed()
+				else:
+					currentTutorial.process_confirm(delta)
+			elif not currentTutorial.isFullscreen:
+				Logger.info(\"timed out tutorial \" + currentTutorial.id)
+				currentTutorial.moveOut()
+				GameWorld.tutorialStages[currentTutorial.id] = CONST.TUTORIAL_TIMEDOUT
+				GameWorld.persistTutorialStages()
+				currentTutorial = null
+
+func currentTutorialConfirmed():
+	Logger.info(\"confirmed tutorial \" + currentTutorial.id)
+	currentTutorial.moveOut()
+	GameWorld.tutorialStages[currentTutorial.id] = CONST.TUTORIAL_CONFIRMED
+	GameWorld.persistTutorialStages()
+	currentTutorial = null
+
+func activate():
+	active = true
+
+func deactivate():
+	active = false
+	if currentTutorial:
+		currentTutorial.moveOut()
+"
+
+[node name="Tutorials" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = SubResource("GDScript_inhnv")

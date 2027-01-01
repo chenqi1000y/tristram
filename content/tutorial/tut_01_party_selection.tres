@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TutorialData" load_steps=3 format=3 uid="uid://dc8c0nnyh5owv"]
+
+[ext_resource type="Script" path="res://content/tutorial/tutorial_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ke0oqm3427l" path="res://content/tutorial/tut_01.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+tutorial_id = "tutorial_enter_dungeon"
+title = "Entering the dungeon"
+content = "Ring the bell to summon the heroes to form parties for an expedition.
+After parties assemble you can suggest up to 3 changes by clicking on the heroes.
+When ready, approch the chapel to enter."
+texture = ExtResource("2")

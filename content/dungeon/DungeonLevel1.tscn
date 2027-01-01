@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3 uid="uid://cttn4wnc80i5l"]
+
+[ext_resource type="PackedScene" uid="uid://d34whq6fl4uh0" path="res://content/dungeon/DungeonLevel.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://bdo4b250m0l4l" path="res://content/dungeon/dungeon_1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dnq2xpk7h0xci" path="res://content/dungeon/dungeon_1_start_down_back.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://d4aaf3cvyl7tr" path="res://content/dungeon/dungeon_1_start_down_front.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bow67uxmkfij1" path="res://content/dungeon/dungeon_top1.png" id="5"]
+
+[sub_resource type="Shader" id="Shader_yldad"]
+code = "shader_type canvas_item;
+
+uniform sampler2D gradient : hint_default_black; // It can be whatever palette you want
+uniform float intensity = 0.1;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+
+
+void fragment(){
+	vec4 col = texture(SCREEN_TEXTURE,SCREEN_UV);
+	float lum = dot(col.rgb,vec3(0.2126,0.7152,0.0722)); // luminance
+	col = mix(col, texture(gradient,vec2(lum,0)), intensity);
+	COLOR = col;
+}"
+
+[sub_resource type="Gradient" id="Gradient_66r06"]
+offsets = PackedFloat32Array(0, 0.339623, 0.720755, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.415323, 0.350608, 0, 1, 0.817712, 0.91, 0.367965, 1, 0.916888, 1, 0.818369, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_awcno"]
+gradient = SubResource("Gradient_66r06")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mghdu"]
+shader = SubResource("Shader_yldad")
+shader_parameter/intensity = 0.1
+shader_parameter/gradient = SubResource("GradientTexture1D_awcno")
+
+[node name="DungeonLevel1" instance=ExtResource("1")]
+
+[node name="VisualsBBG" parent="DungeonBase" index="0"]
+visible = false
+
+[node name="DungeonBG" parent="DungeonBase/VisualsBG" index="0"]
+position = Vector2(478, 89.5)
+texture = ExtResource("2")
+
+[node name="Dungeon2StartDownBack" parent="DungeonBase" index="2"]
+texture = ExtResource("3")
+
+[node name="Dungeon2StartDownFront" parent="DungeonBase" index="4"]
+texture = ExtResource("4")
+
+[node name="VisualsFG" parent="DungeonBase" index="5"]
+follow_viewport = false
+
+[node name="DungeonFG" parent="DungeonBase/VisualsFG" index="0"]
+texture = ExtResource("5")
+
+[node name="ColorEffect" parent="." index="5"]
+material = SubResource("ShaderMaterial_mghdu")

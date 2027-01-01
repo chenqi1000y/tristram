@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://cesb57ct10u63"]
+
+[ext_resource type="PackedScene" uid="uid://d34whq6fl4uh0" path="res://content/dungeon/DungeonLevel.tscn" id="1"]
+
+[sub_resource type="Shader" id="Shader_yldad"]
+code = "shader_type canvas_item;
+
+uniform sampler2D gradient : hint_default_black; // It can be whatever palette you want
+uniform float intensity = 0.1;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+
+
+void fragment(){
+	vec4 col = texture(SCREEN_TEXTURE,SCREEN_UV);
+	float lum = dot(col.rgb,vec3(0.2126,0.7152,0.0722)); // luminance
+	col = mix(col, texture(gradient,vec2(lum,0)), intensity);
+	COLOR = col;
+}"
+
+[sub_resource type="Gradient" id="Gradient_x08qc"]
+offsets = PackedFloat32Array(0, 0.339623, 0.720755, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.18979, 0.1614, 0.350806, 1, 0.385709, 0.580899, 0.673387, 1, 0.88, 0.93, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2vl4k"]
+gradient = SubResource("Gradient_x08qc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_otjwo"]
+shader = SubResource("Shader_yldad")
+shader_parameter/intensity = 0.3
+shader_parameter/gradient = SubResource("GradientTexture1D_2vl4k")
+
+[node name="DungeonLevel2" instance=ExtResource("1")]
+level = 1
+
+[node name="VisualsBBG" parent="DungeonBase" index="0"]
+visible = false
+
+[node name="DungeonBG" parent="DungeonBase/VisualsBG" index="0"]
+position = Vector2(478, 78)
+
+[node name="ColorEffect" parent="." index="5"]
+material = SubResource("ShaderMaterial_otjwo")

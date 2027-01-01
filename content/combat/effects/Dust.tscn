@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqh6ev1f2pb5u"]
+
+[ext_resource type="Texture2D" uid="uid://etjga3n2dksm" path="res://content/combat/effects/smoke6x6px_sheet.png" id="1"]
+[ext_resource type="Script" path="res://content/combat/effects/dust.gd" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rbfq2"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_qowb1"]
+colors = PackedColorArray(1, 1, 1, 0.337255, 1, 1, 1, 0.662745)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_71vfm"]
+gradient = SubResource("Gradient_qowb1")
+
+[sub_resource type="Gradient" id="Gradient_0qr2e"]
+colors = PackedColorArray(0.415323, 0.377777, 0.269663, 1, 0.27, 0.1917, 0.1134, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tfsog"]
+gradient = SubResource("Gradient_0qr2e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_04wb1"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 0, 0)
+angle_min = -360.0
+angle_max = 360.0
+direction = Vector3(0, -2.21, 0)
+spread = 45.83
+initial_velocity_min = 10.5
+initial_velocity_max = 14.4
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 15, 0)
+color = Color(1, 1, 1, 0.819608)
+color_ramp = SubResource("GradientTexture1D_tfsog")
+color_initial_ramp = SubResource("GradientTexture1D_71vfm")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Dust" type="GPUParticles2D"]
+z_index = -1
+material = SubResource("CanvasItemMaterial_rbfq2")
+position = Vector2(0, 3)
+emitting = false
+amount = 4
+process_material = SubResource("ParticleProcessMaterial_04wb1")
+texture = ExtResource("1")
+one_shot = true
+explosiveness = 1.0
+script = ExtResource("2")
+
+[connection signal="ready" from="." to="." method="restart"]

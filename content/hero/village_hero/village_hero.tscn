@@ -1,0 +1,162 @@
+[gd_scene load_steps=27 format=3 uid="uid://bwgx2b0ixgwox"]
+
+[ext_resource type="Script" path="res://content/hero/village_hero/village_hero.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cuiwav2bxc3ts" path="res://content/hero/visual/visual_hero.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://yrwle7yvqldg" path="res://content/sounds/barks/bark_19.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://drww20g1gktgv" path="res://content/sounds/barks/bark_20.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://bnj5m20cos5w2" path="res://content/sounds/barks/bark_21.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://bovnopbc841r7" path="res://content/sounds/barks/bark_mage_1.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://m6ne3nw0wu2c" path="res://content/sounds/barks/bark_mage_2.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://qxrhlnc1o4fw" path="res://content/sounds/barks/bark_mage_3.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://bqven5rgol62o" path="res://content/sounds/barks/bark_mage.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://bvjkwa3aljx5h" path="res://content/sounds/barks/bark_barbarian.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://pgyl1gxoplgt" path="res://content/sounds/barks/Bark_healer.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://bahhd8yuv2lwn" path="res://content/sounds/barks/Bark_healer_2.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://didoix72kanym" path="res://content/sounds/barks/bark_archer.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://ekjindtug86h" path="res://content/sounds/barks/bark_archer2.wav" id="14"]
+[ext_resource type="AudioStream" uid="uid://deeqm4t46n31u" path="res://content/sounds/sfx_enterhotspring_01.wav" id="15"]
+[ext_resource type="AudioStream" uid="uid://blsk4fnv2w6je" path="res://content/sounds/sfx_enterhotspring_02.wav" id="16"]
+[ext_resource type="AudioStream" uid="uid://csionq800sghx" path="res://content/sounds/sfx_enterhotspring_03.wav" id="17"]
+[ext_resource type="AudioStream" uid="uid://dgsw1e364uad8" path="res://content/sounds/sfx_enterhotspring_04.wav" id="18"]
+
+[sub_resource type="Gradient" id="Gradient_j84js"]
+offsets = PackedFloat32Array(0.416949, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u55ln"]
+gradient = SubResource("Gradient_j84js")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_atkgs"]
+random_pitch = 1.52
+random_volume_offset_db = 4.2
+streams_count = 3
+stream_0/stream = ExtResource("3")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("4")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("5")
+stream_2/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4kt7v"]
+random_pitch = 1.23
+random_volume_offset_db = 2.99
+streams_count = 4
+stream_0/stream = ExtResource("6")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("7")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("8")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("9")
+stream_3/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mbxrp"]
+random_pitch = 1.37
+random_volume_offset_db = 4.36
+streams_count = 4
+stream_0/stream = ExtResource("9")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("6")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("7")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("10")
+stream_3/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n8f8j"]
+random_pitch = 1.22
+random_volume_offset_db = 4.36
+streams_count = 2
+stream_0/stream = ExtResource("11")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("12")
+stream_1/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yf7mw"]
+random_pitch = 1.03
+random_volume_offset_db = 3.99
+streams_count = 2
+stream_0/stream = ExtResource("13")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("14")
+stream_1/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a07b7"]
+random_pitch = 1.37
+random_volume_offset_db = 2.68
+streams_count = 4
+stream_0/stream = ExtResource("15")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("16")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("17")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("18")
+stream_3/weight = 1.0
+
+[node name="VillageHero" type="Node2D" groups=["remove_on_village_cleanup"]]
+script = ExtResource("1")
+speed = 20.0
+
+[node name="visual" parent="." instance=ExtResource("2")]
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true
+max_neighbors = 3
+
+[node name="Shadow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0.254902)
+z_index = -1
+position = Vector2(0, 2)
+scale = Vector2(0.313, 0.075)
+texture = SubResource("GradientTexture2D_u55ln")
+offset = Vector2(2, 5.639)
+
+[node name="barkSound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_atkgs")
+volume_db = -6.0
+max_polyphony = 3
+panning_strength = 0.2
+
+[node name="barkTank" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_4kt7v")
+volume_db = -6.0
+max_polyphony = 3
+panning_strength = 0.2
+
+[node name="barkCaptain" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_atkgs")
+volume_db = -10.457
+max_polyphony = 3
+panning_strength = 0.2
+
+[node name="barkMage" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_mbxrp")
+volume_db = -6.0
+max_polyphony = 3
+panning_strength = 0.2
+
+[node name="barkHealer" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_n8f8j")
+volume_db = -11.313
+max_polyphony = 3
+panning_strength = 0.2
+
+[node name="barkBarbarian" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_yf7mw")
+volume_db = -7.486
+max_polyphony = 3
+panning_strength = 0.2
+
+[node name="barkRanger" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_a07b7")
+volume_db = -8.915
+
+[node name="sfxHotsprint" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_a07b7")
+volume_db = -2.983

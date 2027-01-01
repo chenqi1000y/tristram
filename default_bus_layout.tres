@@ -1,0 +1,147 @@
+[gd_resource type="AudioBusLayout" load_steps=10 format=3 uid="uid://chp05alhgmhsp"]
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_k2k5k"]
+resource_name = "Reverb"
+predelay_feedback = 0.3
+room_size = 0.1
+damping = 0.1
+wet = 0.2
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_8bfst"]
+resource_name = "Limiter"
+ceiling_db = -1.0
+threshold_db = -1.0
+soft_clip_db = 0.0
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_441jc"]
+resource_name = "Amplify"
+volume_db = -3.28
+
+[sub_resource type="AudioEffectEQ" id="AudioEffectEQ_i4kau"]
+resource_name = "EQ"
+band_db/1000_hz = -3.0
+band_db/3200_hz = -6.0
+band_db/10000_hz = -9.0
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_3ubt2"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_4wh8w"]
+resource_name = "Amplify"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_4v3fb"]
+resource_name = "Compressor"
+threshold = -20.0
+ratio = 6.0
+release_ms = 520.0
+sidechain = &"Cannon"
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_rkchm"]
+resource_name = "Compressor"
+threshold = -25.5
+ratio = 13.0
+release_ms = 302.0
+sidechain = &"Crit"
+
+[sub_resource type="AudioEffectStereoEnhance" id="AudioEffectStereoEnhance_xyq6u"]
+resource_name = "StereoEnhance"
+pan_pullout = 0.3
+
+[resource]
+bus/0/volume_db = -0.128275
+bus/0/effect/0/effect = SubResource("AudioEffectReverb_k2k5k")
+bus/0/effect/0/enabled = false
+bus/0/effect/1/effect = SubResource("AudioEffectLimiter_8bfst")
+bus/0/effect/1/enabled = true
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectAmplify_441jc")
+bus/1/effect/0/enabled = true
+bus/2/name = &"UI"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/3/name = &"Sounds"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectAmplify_3ubt2")
+bus/3/effect/0/enabled = true
+bus/4/name = &"Crit"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Sounds"
+bus/5/name = &"Sfx"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Sounds"
+bus/5/effect/0/effect = SubResource("AudioEffectAmplify_4wh8w")
+bus/5/effect/0/enabled = true
+bus/5/effect/1/effect = SubResource("AudioEffectCompressor_4v3fb")
+bus/5/effect/1/enabled = true
+bus/5/effect/2/effect = SubResource("AudioEffectCompressor_rkchm")
+bus/5/effect/2/enabled = true
+bus/6/name = &"Enviroment"
+bus/6/solo = false
+bus/6/mute = false
+bus/6/bypass_fx = false
+bus/6/volume_db = 0.0
+bus/6/send = &"Sfx"
+bus/7/name = &"Sfx_Wide"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"Sfx"
+bus/7/effect/0/effect = SubResource("AudioEffectStereoEnhance_xyq6u")
+bus/7/effect/0/enabled = true
+bus/8/name = &"Interactions"
+bus/8/solo = false
+bus/8/mute = false
+bus/8/bypass_fx = false
+bus/8/volume_db = 0.0
+bus/8/send = &"Sfx"
+bus/9/name = &"Console"
+bus/9/solo = false
+bus/9/mute = false
+bus/9/bypass_fx = false
+bus/9/volume_db = 0.0
+bus/9/send = &"Sfx"
+bus/10/name = &"Cannon"
+bus/10/solo = false
+bus/10/mute = false
+bus/10/bypass_fx = false
+bus/10/volume_db = 0.0
+bus/10/send = &"Sounds"
+bus/11/name = &"Teleradio"
+bus/11/solo = false
+bus/11/mute = false
+bus/11/bypass_fx = false
+bus/11/volume_db = 0.0
+bus/11/send = &"Sfx"
+bus/12/name = &"Ambience"
+bus/12/solo = false
+bus/12/mute = false
+bus/12/bypass_fx = false
+bus/12/volume_db = -0.526013
+bus/12/send = &"Sfx"
+bus/12/effect/0/effect = SubResource("AudioEffectEQ_i4kau")
+bus/12/effect/0/enabled = true
+bus/13/name = &"Teleradio Games"
+bus/13/solo = false
+bus/13/mute = false
+bus/13/bypass_fx = false
+bus/13/volume_db = 0.0
+bus/13/send = &"Teleradio"

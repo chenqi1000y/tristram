@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfe4e3pv72qo0"]
+
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="1"]
+[ext_resource type="StyleBox" uid="uid://yhc6mthtqh6t" path="res://gui/hero_tooltip_box_big_extra_margin.tres" id="2"]
+[ext_resource type="Script" path="res://content/tutorial/tutorial.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dqo2wot6lbuow" path="res://content/tutorial/tut_00.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://bu1jc25xqe1l7" path="res://gui/styled_button.tscn" id="5"]
+
+[node name="Tutorial" type="PanelContainer"]
+custom_minimum_size = Vector2(800, 800)
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -311.0
+offset_right = 89.0
+offset_bottom = 344.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1")
+theme_override_styles/panel = ExtResource("2")
+script = ExtResource("3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="tutorial_name" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "TUTORIAL_NAME"
+horizontal_alignment = 1
+
+[node name="tutorial_tex" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="tutorial_desc" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "A very long tutorial description
+with newlines
+and other things"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CloseButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("5")]
+layout_mode = 2
+size_flags_vertical = 10
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

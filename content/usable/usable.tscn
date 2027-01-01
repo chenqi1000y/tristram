@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bq1fb60l07t5"]
+
+[ext_resource type="Script" path="res://content/usable/usable.gd" id="1"]
+
+[node name="Usable" type="Area2D"]
+collision_layer = 134217728
+collision_mask = 134217728
+script = ExtResource("1")

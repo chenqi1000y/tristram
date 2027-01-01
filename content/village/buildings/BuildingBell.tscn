@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://ccvh554y224rn"]
+
+[ext_resource type="Script" path="res://content/village/buildings/Bell.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ddvq440ic6l4x" path="res://content/village/buildings/bell_main_bell.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cq3k6jfklidal" path="res://content/village/buildings/bell_main_lvl0.png" id="3"]
+[ext_resource type="Script" path="res://content/usable/building/dungeon_bell.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://bq1fb60l07t5" path="res://content/usable/usable.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://vwbo6avl1o7p" path="res://content/usable/UsableHint.tscn" id="6"]
+[ext_resource type="AudioStream" uid="uid://um6vkb8nrgka" path="res://content/sounds/Music/bell_2.wav" id="7"]
+
+[node name="BuildingBell" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Bell" type="Sprite2D" parent="."]
+position = Vector2(21, -63)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-7, 0)
+
+[node name="Line" type="Line2D" parent="Bell"]
+position = Vector2(0, 18)
+points = PackedVector2Array(0, 0, 0, 5, 0, 10, 0, 15, 0, 20, 0, 25, 0, 30, 0, 35, 0, 40)
+width = 1.0
+default_color = Color(0.490196, 0.380392, 0.25098, 1)
+
+[node name="BellMainLvl0" type="Sprite2D" parent="."]
+position = Vector2(-5, -77)
+texture = ExtResource("3")
+centered = false
+
+[node name="bell_interaction" type="Marker2D" parent="."]
+position = Vector2(11, -7)
+script = ExtResource("4")
+
+[node name="Usable" parent="bell_interaction" node_paths=PackedStringArray("usableHintNode") instance=ExtResource("5")]
+visibleOnFocus = NodePath("Marker2D")
+usableHintNode = NodePath("UsableHint")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="bell_interaction/Usable"]
+position = Vector2(-9, 9)
+polygon = PackedVector2Array(8, -3, 39, -2, 42, 10, 10, 13, -16, 6, -11, -3)
+
+[node name="Marker2D" type="Marker2D" parent="bell_interaction/Usable"]
+
+[node name="click" type="CollisionPolygon2D" parent="bell_interaction/Usable"]
+position = Vector2(17, -73)
+polygon = PackedVector2Array(-28, 8, -2, 10, 12, 83, -38, 82)
+
+[node name="UsableHint" parent="bell_interaction/Usable" node_paths=PackedStringArray("tooltip_pos") instance=ExtResource("6")]
+position = Vector2(3, 15)
+tooltip_pos = NodePath("../ToolTipPosition")
+title = "Gather Heroes"
+button_text = "Ring Bell"
+text = "Gather your heroes here to form parties and venture into the dungeon."
+
+[node name="ToolTipPosition" type="Marker2D" parent="bell_interaction/Usable"]
+position = Vector2(9, -79)
+
+[node name="BellSound" type="AudioStreamPlayer" parent="bell_interaction"]
+stream = ExtResource("7")
+volume_db = -2.811
+bus = &"Sounds"
+
+[connection signal="pressed_tooltip_button" from="bell_interaction/Usable/UsableHint" to="bell_interaction" method="_on_usable_hint_pressed_tooltip_button"]

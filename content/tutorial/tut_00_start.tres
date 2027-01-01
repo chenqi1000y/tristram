@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TutorialData" load_steps=3 format=3 uid="uid://b05duhtvlnms2"]
+
+[ext_resource type="Script" path="res://content/tutorial/tutorial_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dqo2wot6lbuow" path="res://content/tutorial/tut_00.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+tutorial_id = "tutorial_start"
+title = "Starting Out"
+content = "Move with W,A,S,D.
+Interact with left-click or E.
+You can left-click on heroes for more details.
+
+Next step: Blow the horn on the left to summon your heroes."
+texture = ExtResource("2")

@@ -1,0 +1,1974 @@
+[gd_scene load_steps=83 format=3 uid="uid://c7m5xofhvsye8"]
+
+[ext_resource type="Script" path="res://stages/cinematic/CinematicStage.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://boxf3g32hmral" path="res://content/village/village.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://crbwnn4cfjgmg" path="res://content/village/village_trees_fg.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://vhwsy5f7r3ga" path="res://content/village/village_rocks.png" id="4"]
+[ext_resource type="SpriteFrames" uid="uid://ctwhp1wscol35" path="res://content/village/Waterfall_anim.tres" id="5"]
+[ext_resource type="Texture2D" uid="uid://djmnh152y1x4t" path="res://content/village/village_hotspring.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://dl4g35vwkdber" path="res://content/village/village_hotspring_top.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://2p6vsvxr5xf" path="res://content/village/oilpool.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://kdnu8bvr0ms1" path="res://content/hero/visual/heroes_sheet.png" id="9"]
+[ext_resource type="PackedScene" uid="uid://dmn3vsnwgnnrr" path="res://stages/cinematic/CutsceneCharacter.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://tf4h8i1wgvyw" path="res://content/village/buildings/BuildingCemetary.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://sb6dbq3b3qi7" path="res://content/village/buildings/BuildingSmithy.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://crx2fi0kvid0o" path="res://content/village/buildings/BuildingPotionstore.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://cdu3t0aa3e3xt" path="res://content/village/buildings/BuildingFountain.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://cag3ak88hd4ve" path="res://content/village/buildings/BuildingHorn.tscn" id="15"]
+[ext_resource type="PackedScene" uid="uid://cib5ftv1adudy" path="res://content/village/buildings/BuildingChest.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://40liq0tratdg" path="res://content/village/buildings/BuildingTavern.tscn" id="17"]
+[ext_resource type="PackedScene" uid="uid://b1688ievw6bsf" path="res://content/village/buildings/BuildingChapel.tscn" id="18"]
+[ext_resource type="PackedScene" uid="uid://lwyrnv47xpf2" path="res://content/village/buildings/TavernTable.tscn" id="19"]
+[ext_resource type="Texture2D" uid="uid://etjga3n2dksm" path="res://content/combat/effects/smoke6x6px_sheet.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://1yvdcf181h1m" path="res://content/combat/effects/smoke32x32px_sheet.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://ba8sbe7rqkrm8" path="res://content/village/village_entrance.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://r62kck2ji2ws" path="res://content/village/buildings/bridge_front.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://dhbokigwxbjwy" path="res://content/village/flamest.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://dw2fvfr7jm7qe" path="res://content/village/village_z_layer_front.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://bynyqha4khsxe" path="res://content/village/leaf.png" id="26"]
+[ext_resource type="Shader" path="res://content/village/color_correction_gradient.gdshader" id="27"]
+[ext_resource type="Shader" path="res://content/village/buildings/BuildingChapelGlow.gdshader" id="28"]
+[ext_resource type="Texture2D" uid="uid://cfxh1utbamwvp" path="res://content/village/buildings/chapel_doorglow.png" id="29"]
+[ext_resource type="FontFile" uid="uid://wtbol2s1p7mf" path="res://gui/fonts/PTSerif-Bold.ttf" id="30"]
+[ext_resource type="PackedScene" uid="uid://bu1jc25xqe1l7" path="res://gui/styled_button.tscn" id="31"]
+[ext_resource type="AudioStream" uid="uid://fm5dfgvvcr2q" path="res://content/intro/Magic Loop Fire.wav" id="32"]
+[ext_resource type="AudioStream" uid="uid://btku05y3m3mnv" path="res://content/intro/narrator1.ogg" id="33"]
+[ext_resource type="AudioStream" uid="uid://dwlxx5n48hlni" path="res://content/intro/narrator2.ogg" id="34"]
+[ext_resource type="AudioStream" uid="uid://bi803f67l2nqf" path="res://content/intro/narrator3.ogg" id="35"]
+[ext_resource type="AudioStream" uid="uid://crdsm6it3d61f" path="res://content/intro/narrator4_v2.ogg" id="36"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l40a"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 94, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t51up"]
+atlas = ExtResource("6")
+region = Rect2(94, 0, 94, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yilkb"]
+atlas = ExtResource("6")
+region = Rect2(188, 0, 94, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dlq3r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l40a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t51up")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yilkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t51up")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_18w0m"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_5ib2y"]
+offsets = PackedFloat32Array(0, 0.0377358, 0.283019, 0.573585, 1)
+colors = PackedColorArray(1, 1, 1, 0, 2, 0.5, 0.1, 1, 1, 0.326, 0.146, 0.872, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_migv5"]
+gradient = SubResource("Gradient_5ib2y")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_twywe"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40, 20, 1)
+angle_min = -360.0
+angle_max = 360.0
+initial_velocity_min = 5.3
+initial_velocity_max = 32.5
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(50, -30, 0)
+scale_min = 0.2
+scale_max = 0.3
+color_ramp = SubResource("GradientTexture1D_migv5")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3adf1"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_x37af"]
+colors = PackedColorArray(0.415323, 0.415323, 0.415323, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pkbae"]
+gradient = SubResource("Gradient_x37af")
+
+[sub_resource type="Gradient" id="Gradient_28bk2"]
+offsets = PackedFloat32Array(0, 0.383202, 0.847769, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.177, 0.128, 0.094, 0.878, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_88hkf"]
+gradient = SubResource("Gradient_28bk2")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_414lp"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 0.845, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 50.0
+emission_ring_inner_radius = 6.0
+angle_min = -360.0
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(30, -80, 0)
+damping_max = 100.0
+scale_min = 0.8
+scale_max = 1.2
+color = Color(1, 1, 1, 0.734)
+color_ramp = SubResource("GradientTexture1D_88hkf")
+color_initial_ramp = SubResource("GradientTexture1D_pkbae")
+hue_variation_min = -0.02
+hue_variation_max = 0.02
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 0.3
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fops3"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_orfep"]
+offsets = PackedFloat32Array(0, 0.0603675, 0.11811, 0.396325, 0.847769, 1)
+colors = PackedColorArray(0.866935, 0.366141, 0.0540275, 0, 0.955645, 0.684396, 0.320768, 0.851, 0.968, 0.382067, 0.0182962, 1, 0.598907, 0.0804855, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q7rlo"]
+gradient = SubResource("Gradient_orfep")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_omdno"]
+_data = [Vector2(0, 0.275803), 0.0, 8.15571, 0, 0, Vector2(0.179898, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.12576), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_okg3k"]
+curve = SubResource("Curve_omdno")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wmrej"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(0.745, 0.465, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 50.0
+emission_ring_inner_radius = 6.0
+angle_min = -360.0
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(30, -80, 0)
+damping_max = 100.0
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_okg3k")
+color_ramp = SubResource("GradientTexture1D_q7rlo")
+color_initial_ramp = SubResource("GradientTexture1D_pkbae")
+hue_variation_min = -0.02
+hue_variation_max = 0.02
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 0.3
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_18ne3"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_khhrp"]
+offsets = PackedFloat32Array(0, 0.30566, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ewrvd"]
+gradient = SubResource("Gradient_khhrp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_423l8"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 0.5, 1)
+emission_shape = 2
+emission_sphere_radius = 35.0
+angle_min = -360.0
+angle_max = 360.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(10, -30, 0)
+color = Color(0.97, 0.97, 0.97, 0.0588235)
+color_ramp = SubResource("GradientTexture1D_ewrvd")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4kubq"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5581x"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 0.2, 1)
+emission_shape = 2
+emission_sphere_radius = 12.56
+angle_min = -360.0
+angle_max = 360.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(10, -30, 0)
+color = Color(1, 1, 1, 0.298039)
+color_ramp = SubResource("GradientTexture1D_ewrvd")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xadww"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e8nuu"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(450, 100, 1)
+angle_min = -360.0
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(30, -80, 0)
+damping_max = 100.0
+scale_min = 0.8
+scale_max = 1.2
+color = Color(1, 1, 1, 0.734)
+color_ramp = SubResource("GradientTexture1D_88hkf")
+color_initial_ramp = SubResource("GradientTexture1D_pkbae")
+hue_variation_min = -0.02
+hue_variation_max = 0.02
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 0.3
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2p3yl"]
+particles_animation = true
+particles_anim_h_frames = 15
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h7niu"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 250, 1)
+direction = Vector3(0, -1, 0)
+spread = 10.0
+initial_velocity_min = 145.85
+initial_velocity_max = 171.9
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 5.0
+linear_accel_max = 20.0
+scale_min = 0.7
+color = Color(3, 3, 3, 1)
+color_ramp = SubResource("GradientTexture1D_q7rlo")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.05
+
+[sub_resource type="Gradient" id="Gradient_5e17d"]
+offsets = PackedFloat32Array(0.0754258, 1)
+colors = PackedColorArray(0.0887097, 0.0384657, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bds12"]
+gradient = SubResource("Gradient_5e17d")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_4s74d"]
+offsets = PackedFloat32Array(0, 0.153061, 0.780612, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.157258, 0.0695836, 0.0370571, 1, 0.830645, 0.508237, 0.355022, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xgqbs"]
+gradient = SubResource("Gradient_4s74d")
+
+[sub_resource type="Environment" id="Environment_glocw"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_normalized = true
+glow_intensity = 5.0
+glow_bloom = 0.01
+glow_blend_mode = 1
+glow_hdr_threshold = 0.0
+adjustment_saturation = 0.3
+adjustment_color_correction = SubResource("GradientTexture1D_xgqbs")
+
+[sub_resource type="Gradient" id="Gradient_bgohe"]
+offsets = PackedFloat32Array(0, 0.215859, 0.519824, 0.757709, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.21, 0.056, 0, 1, 0.76, 0.415467, 0.2432, 1, 0.84, 0.7371, 0.4284, 1, 0.88, 0.8382, 0.7128, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hyn0r"]
+gradient = SubResource("Gradient_bgohe")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qp5c0"]
+shader = ExtResource("27")
+shader_parameter/color_gradient_amount = 0.815
+shader_parameter/color_gradient = SubResource("GradientTexture1D_hyn0r")
+
+[sub_resource type="Gradient" id="Gradient_tvuj1"]
+colors = PackedColorArray(0.233871, 0.233871, 0.233871, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2ngcy"]
+frequency = 0.0094
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_66ft1"]
+seamless = true
+color_ramp = SubResource("Gradient_tvuj1")
+noise = SubResource("FastNoiseLite_2ngcy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88xnl"]
+shader = ExtResource("28")
+shader_parameter/fog_speed = Vector2(0.1, 0.2)
+shader_parameter/fog_scale = Vector2(1, 1)
+shader_parameter/flicker_strength = 0.1
+shader_parameter/flicker_speed = 1.0
+shader_parameter/fog = SubResource("NoiseTexture2D_66ft1")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rer4i"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="Animation" id="Animation_d5moc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Subtitles/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Subtitles/Label1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Subtitles/Label1:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Narrator1:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Subtitles/Label2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Subtitles/Label2:visible_ratio")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Narrator2:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Subtitles/Label3:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Subtitles/Label3:visible_ratio")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Narrator3:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Subtitles/Label4:visible_ratio")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Subtitles/Label4:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Narrator4:playing")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Camera2D:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(579, 325)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Village/YSorted/Demon:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(750, 395)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Village/YSorted/Demon2:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Village/YSorted/Demon3:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Village/YSorted/Demon2:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(565, 412)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Village/YSorted/Demon3:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(596, 404)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Village/YSorted/Demon4:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(433, 404)]
+}
+
+[sub_resource type="Animation" id="Animation_otk81"]
+resource_name = "intro"
+length = 36.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Subtitles/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 33.2, 36),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Subtitles/Label1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 1.5, 10, 11),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Subtitles/Label1:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Narrator1:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.8, 11.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Subtitles/Label2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(11, 11.5, 17.5, 18.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Subtitles/Label2:visible_ratio")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(11, 16.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Narrator2:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 11, 18.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Subtitles/Label3:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(18.5, 19, 23.5, 24.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Subtitles/Label3:visible_ratio")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(18.5, 22.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Narrator3:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 18.5, 24.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Subtitles/Label4:visible_ratio")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(24.5, 31.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Subtitles/Label4:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(24.5, 25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Narrator4:playing")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 24.4, 34.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Camera2D:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 36),
+"transitions": PackedFloat32Array(-1.3, -1.3),
+"update": 0,
+"values": [Vector2(579, 301), Vector2(331, 293)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Village/YSorted/Demon:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.6, 7.1, 11.2, 15.8, 24.4, 36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(750, 395), Vector2(627, 366), Vector2(582, 331), Vector2(442, 316), Vector2(273, 317), Vector2(389, 393)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Village/YSorted/Demon2:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Village/YSorted/Demon3:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Village/YSorted/Demon2:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 6.2, 11.2, 14.6, 19.8, 34.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(738, 391), Vector2(639, 392), Vector2(565, 412), Vector2(647, 374), Vector2(585, 317), Vector2(243, 314)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Village/YSorted/Demon3:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 6.2, 11.2, 16.3, 32.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(743, 403), Vector2(662, 415), Vector2(596, 404), Vector2(368, 425), Vector2(418, 324)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Village/YSorted/Demon4:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.7, 7.5, 11, 19.9, 28.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(433, 404), Vector2(324, 386), Vector2(278, 362), Vector2(314, 297), Vector2(479, 316)]
+}
+tracks/20/type = "method"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath(".")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(36),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_close_button_pressed"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0wjy6"]
+_data = {
+"RESET": SubResource("Animation_d5moc"),
+"intro": SubResource("Animation_otk81")
+}
+
+[node name="CinematicStage" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Village" type="Node2D" parent="."]
+metadata/_edit_vertical_guides_ = [-281.0]
+
+[node name="Background" type="Sprite2D" parent="Village"]
+z_index = -2
+texture = ExtResource("2")
+centered = false
+
+[node name="VillageTreesFg" type="Sprite2D" parent="Village/Background"]
+position = Vector2(202, 192)
+texture = ExtResource("3")
+
+[node name="VillageRocks" type="Sprite2D" parent="Village/Background"]
+position = Vector2(451, 241)
+texture = ExtResource("4")
+
+[node name="Waterfall" type="AnimatedSprite2D" parent="Village/Background"]
+position = Vector2(254, 407)
+sprite_frames = ExtResource("5")
+autoplay = "default"
+frame_progress = 0.647731
+centered = false
+
+[node name="Hotspring" type="AnimatedSprite2D" parent="Village/Background"]
+position = Vector2(501, 225)
+sprite_frames = SubResource("SpriteFrames_dlq3r")
+autoplay = "default"
+frame_progress = 0.0858645
+centered = false
+
+[node name="HotspringTop" type="Sprite2D" parent="Village/Background"]
+z_index = 1
+position = Vector2(501, 225)
+texture = ExtResource("7")
+centered = false
+
+[node name="YSorted" type="Node2D" parent="Village"]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Oilpool" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(711, 441)
+rotation = 3.09169
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+
+[node name="Oilpool2" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(631, 377)
+rotation = 3.09169
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 1
+
+[node name="Oilpool3" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(643, 365)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool4" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(723, 435)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool5" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(431, 422)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool6" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(731, 434)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool7" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(656, 363)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool8" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(608, 370)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool9" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(393, 349)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 2
+
+[node name="Oilpool10" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(357, 360)
+rotation = 3.12614
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+
+[node name="Oilpool11" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(382, 292)
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 1
+
+[node name="Oilpool12" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(361, 296)
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 3
+
+[node name="Oilpool13" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(0.322581, 0.201855, 0.107929, 1)
+position = Vector2(315, 281)
+scale = Vector2(1, 0.364062)
+texture = ExtResource("8")
+hframes = 7
+frame = 3
+
+[node name="Deadhero" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(382, 347)
+rotation = -1.57079
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 18
+
+[node name="Deadhero2" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(416, 420)
+rotation = -1.57079
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 30
+
+[node name="Deadhero3" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(669, 359)
+rotation = -1.65056
+texture = ExtResource("9")
+flip_v = true
+hframes = 3
+vframes = 30
+frame = 45
+
+[node name="Deadhero4" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(721, 436)
+rotation = -1.74388
+texture = ExtResource("9")
+flip_v = true
+hframes = 3
+vframes = 30
+frame = 66
+
+[node name="Deadhero5" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(616, 371)
+rotation = -1.47082
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 81
+
+[node name="Deadhero6" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(347, 353)
+rotation = -1.47082
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 81
+
+[node name="Deadhero7" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(377, 337)
+rotation = -1.74853
+texture = ExtResource("9")
+flip_v = true
+hframes = 3
+vframes = 30
+frame = 87
+
+[node name="Deadhero8" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(375, 286)
+rotation = -1.74853
+texture = ExtResource("9")
+flip_v = true
+hframes = 3
+vframes = 30
+
+[node name="Deadhero9" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(305, 275)
+rotation = -1.3622
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 12
+
+[node name="Deadhero10" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(296, 347)
+rotation = -1.5202
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 18
+
+[node name="Deadhero11" type="Sprite2D" parent="Village/YSorted"]
+modulate = Color(1, 0.602941, 0.442658, 1)
+position = Vector2(199, 385)
+rotation = -1.5202
+texture = ExtResource("9")
+hframes = 3
+vframes = 30
+frame = 33
+
+[node name="Demon5" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(310, 309)
+random_walk_in_circle = true
+random_walk_radius = 15.0
+
+[node name="Demon6" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(378, 406)
+random_walk_in_circle = true
+random_walk_radius = 15.0
+
+[node name="Demon7" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(366, 389)
+random_walk_in_circle = true
+random_walk_radius = 15.0
+
+[node name="Demon8" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(427, 312)
+random_walk_in_circle = true
+random_walk_radius = 15.0
+
+[node name="Demon9" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(412, 343)
+class_id = "brute"
+random_walk_in_circle = true
+random_walk_radius = 30.0
+
+[node name="Demon10" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(682, 400)
+class_id = "brute"
+random_walk_in_circle = true
+random_walk_radius = 30.0
+
+[node name="Demon11" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(718, 421)
+random_walk_in_circle = true
+random_walk_radius = 20.0
+
+[node name="Demon12" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(605, 321)
+random_walk_in_circle = true
+random_walk_radius = 20.0
+
+[node name="Demon13" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(222, 321)
+random_walk_in_circle = true
+random_walk_radius = 20.0
+
+[node name="Cemetary" parent="Village/YSorted" instance=ExtResource("11")]
+position = Vector2(682, 323)
+
+[node name="BuildingSmithy" parent="Village/YSorted" instance=ExtResource("12")]
+position = Vector2(152, 376)
+script = null
+
+[node name="Level0" parent="Village/YSorted/BuildingSmithy" index="0"]
+visible = true
+
+[node name="Level1" parent="Village/YSorted/BuildingSmithy" index="1"]
+visible = false
+
+[node name="Usable" parent="Village/YSorted/BuildingSmithy" index="5" node_paths=PackedStringArray("usableHintNode")]
+visible = false
+usableHintNode = NodePath("UsableHint")
+
+[node name="UsableHint" parent="Village/YSorted/BuildingSmithy/Usable" index="3" node_paths=PackedStringArray("tooltip_pos")]
+tooltip_pos = NodePath("../ToolTipPosition")
+
+[node name="BuildingPotionstore" parent="Village/YSorted" instance=ExtResource("13")]
+position = Vector2(505, 367)
+script = null
+
+[node name="Level0" parent="Village/YSorted/BuildingPotionstore" index="0"]
+visible = true
+
+[node name="Level3" parent="Village/YSorted/BuildingPotionstore" index="3"]
+visible = false
+
+[node name="Usable" parent="Village/YSorted/BuildingPotionstore" index="4" node_paths=PackedStringArray("usableHintNode")]
+visible = false
+usableHintNode = NodePath("UsableHint")
+
+[node name="UsableHint" parent="Village/YSorted/BuildingPotionstore/Usable" index="3" node_paths=PackedStringArray("tooltip_pos")]
+tooltip_pos = NodePath("../ToolTipPosition")
+
+[node name="BuildingFountain" parent="Village/YSorted" instance=ExtResource("14")]
+position = Vector2(353, 345)
+
+[node name="BuildingHorn" parent="Village/YSorted" instance=ExtResource("15")]
+position = Vector2(141, 286)
+
+[node name="summon_interaction" parent="Village/YSorted/BuildingHorn" index="1"]
+visible = false
+
+[node name="Usable" parent="Village/YSorted/BuildingHorn/summon_interaction" index="0" node_paths=PackedStringArray("usableHintNode")]
+usableHintNode = NodePath("UsableHint")
+
+[node name="UsableHint" parent="Village/YSorted/BuildingHorn/summon_interaction/Usable" index="3" node_paths=PackedStringArray("tooltip_pos")]
+tooltip_pos = NodePath("../ToolTipPosition")
+
+[node name="BuildingChest" parent="Village/YSorted" instance=ExtResource("16")]
+position = Vector2(319, 349)
+
+[node name="gold_stacks_interaction" parent="Village/YSorted/BuildingChest" index="3" node_paths=PackedStringArray("stacks")]
+visible = false
+stacks = [NodePath("CoinStack1"), NodePath("CoinStack4"), NodePath("CoinStack5"), NodePath("CoinStack7"), NodePath("CoinStack2"), NodePath("CoinStack3"), NodePath("CoinStack6"), NodePath("CoinStack8"), NodePath("CoinStack9"), NodePath("CoinStack10")]
+
+[node name="Usable" parent="Village/YSorted/BuildingChest/gold_stacks_interaction" index="0" node_paths=PackedStringArray("usableHintNode")]
+usableHintNode = NodePath("UsableHint")
+
+[node name="UsableHint" parent="Village/YSorted/BuildingChest/gold_stacks_interaction/Usable" index="2" node_paths=PackedStringArray("tooltip_pos")]
+tooltip_pos = NodePath("../ToolTipPosition")
+
+[node name="BuildingTavern" parent="Village/YSorted" instance=ExtResource("17")]
+position = Vector2(343, 242)
+
+[node name="TavernGlow" parent="Village/YSorted/BuildingTavern/Level0" index="2"]
+visible = false
+
+[node name="BuildingChapel" parent="Village/YSorted" instance=ExtResource("18")]
+position = Vector2(725, 174)
+
+[node name="enter_interaction" parent="Village/YSorted/BuildingChapel" index="1"]
+visible = false
+
+[node name="Usable" parent="Village/YSorted/BuildingChapel/enter_interaction" index="0" node_paths=PackedStringArray("usableHintNode")]
+usableHintNode = NodePath("UsableHint")
+
+[node name="UsableHint" parent="Village/YSorted/BuildingChapel/enter_interaction/Usable" index="4" node_paths=PackedStringArray("tooltip_pos")]
+tooltip_pos = NodePath("../ToolTipPosition")
+
+[node name="TavernTable" parent="Village/YSorted" instance=ExtResource("19")]
+position = Vector2(350, 288)
+
+[node name="TavernTable5" parent="Village/YSorted" instance=ExtResource("19")]
+position = Vector2(385, 278)
+
+[node name="TavernTable6" parent="Village/YSorted" instance=ExtResource("19")]
+position = Vector2(426, 286)
+
+[node name="Fire" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(222, 288)
+
+[node name="Forge3" type="GPUParticles2D" parent="Village/YSorted/Fire"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_18w0m")
+position = Vector2(-93, 48)
+rotation = -1.5708
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_twywe")
+texture = ExtResource("20")
+lifetime = 1.5
+
+[node name="Node2D" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(-4, 0)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/Node2D"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+position = Vector2(137, 340)
+amount = 300
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/Node2D"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+position = Vector2(136, 345)
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Fire2" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(601, 278)
+
+[node name="Forge3" type="GPUParticles2D" parent="Village/YSorted/Fire2"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_18w0m")
+position = Vector2(-93, 48)
+rotation = -1.5708
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_twywe")
+texture = ExtResource("20")
+lifetime = 1.5
+
+[node name="Node2D2" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(375, -10)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/Node2D2"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+position = Vector2(137, 340)
+amount = 300
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/Node2D2"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+position = Vector2(136, 345)
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(419, 281)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire2" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(267, 284)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire2"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire2"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire3" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(583, 351)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire3"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire3"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire4" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(184, 363)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire4"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire4"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire5" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(664, 317)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire5"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire5"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire6" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(619, 422)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire6"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire6"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire7" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(331, 435)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire7"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire7"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire8" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(102, 409)
+scale = Vector2(3, 3)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire8"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire8"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire9" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(472, 380)
+scale = Vector2(3, 3)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire9"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire9"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire10" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(205, 428)
+scale = Vector2(3, 3)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire10"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire10"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="SmallFire11" type="Node2D" parent="Village/YSorted"]
+z_index = 1
+position = Vector2(243, 350)
+scale = Vector2(3, 3)
+
+[node name="Upgrade" type="GPUParticles2D" parent="Village/YSorted/SmallFire11"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_3adf1")
+scale = Vector2(0.3, 0.3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_414lp")
+texture = ExtResource("21")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Upgrade2" type="GPUParticles2D" parent="Village/YSorted/SmallFire11"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_fops3")
+scale = Vector2(0.3, 0.3)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_wmrej")
+texture = ExtResource("21")
+lifetime = 2.0
+preprocess = 2.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Demon" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(750, 395)
+
+[node name="Demon2" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(565, 412)
+class_id = "brute"
+
+[node name="Demon3" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(596, 404)
+class_id = "succubus"
+
+[node name="Demon4" parent="Village/YSorted" instance=ExtResource("10")]
+position = Vector2(433, 404)
+class_id = "succubus"
+
+[node name="Foreground" type="Node2D" parent="Village"]
+z_index = 1
+
+[node name="VillageEntrance" type="Sprite2D" parent="Village/Foreground"]
+position = Vector2(1, 228)
+texture = ExtResource("22")
+centered = false
+
+[node name="BridgeFront" type="Sprite2D" parent="Village/Foreground"]
+position = Vector2(240, 371)
+texture = ExtResource("23")
+centered = false
+
+[node name="HotspringParticles" type="GPUParticles2D" parent="Village/Foreground"]
+material = SubResource("CanvasItemMaterial_18ne3")
+position = Vector2(545, 253)
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_423l8")
+texture = ExtResource("21")
+lifetime = 2.0
+local_coords = true
+
+[node name="WaterfallParticles3" type="GPUParticles2D" parent="Village/Foreground"]
+material = SubResource("CanvasItemMaterial_4kubq")
+position = Vector2(282, 436)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_5581x")
+texture = ExtResource("20")
+lifetime = 0.3
+local_coords = true
+
+[node name="WaterfallParticles2" type="GPUParticles2D" parent="Village/Foreground"]
+material = SubResource("CanvasItemMaterial_4kubq")
+position = Vector2(281, 418)
+rotation = 0.153838
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_5581x")
+texture = ExtResource("20")
+lifetime = 0.3
+local_coords = true
+
+[node name="WaterfallParticles" type="GPUParticles2D" parent="Village/Foreground"]
+material = SubResource("CanvasItemMaterial_4kubq")
+position = Vector2(273, 451)
+rotation = 0.153838
+scale = Vector2(0.766, 0.975)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_5581x")
+texture = ExtResource("20")
+lifetime = 0.3
+local_coords = true
+
+[node name="BigSmoke" type="GPUParticles2D" parent="Village"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_xadww")
+position = Vector2(438, 169)
+amount = 300
+process_material = SubResource("ParticleProcessMaterial_e8nuu")
+texture = ExtResource("24")
+lifetime = 4.0
+preprocess = 4.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+trail_lifetime = 1.0
+
+[node name="foreground" type="Sprite2D" parent="Village"]
+visible = false
+z_index = 1
+texture = ExtResource("25")
+centered = false
+
+[node name="Leaves" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_2p3yl")
+position = Vector2(447, 253)
+amount = 500
+process_material = SubResource("ParticleProcessMaterial_h7niu")
+texture = ExtResource("26")
+lifetime = 8.0
+preprocess = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(-6, -81)
+scale = Vector2(14.1563, 8.67188)
+texture = SubResource("GradientTexture2D_bds12")
+centered = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_glocw")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(579, 325)
+zoom = Vector2(3, 3)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="ColorCorrection" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_qp5c0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0806451, 0.0806451, 0.0806451, 1)
+
+[node name="ChapelGlow" type="Sprite2D" parent="CanvasLayer"]
+modulate = Color(3, 3, 3, 0.314)
+z_index = 1
+material = SubResource("ShaderMaterial_88xnl")
+position = Vector2(725, 174)
+texture = ExtResource("29")
+centered = false
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+
+[node name="Label1" type="Label" parent="Subtitles"]
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -521.0
+offset_top = -147.0
+offset_right = 521.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.696375, 0.6525, 1)
+theme_override_fonts/font = ExtResource("30")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rer4i")
+text = "In the dead of night, demons poured forth from the depths of the old chapel, laying siege to our once-peaceful Tristram."
+horizontal_alignment = 1
+autowrap_mode = 2
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="Label2" type="Label" parent="Subtitles"]
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -521.0
+offset_top = -147.0
+offset_right = 521.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.696375, 0.6525, 1)
+theme_override_fonts/font = ExtResource("30")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rer4i")
+text = "They razed everything we had built, leaving only flames and despair in their wake."
+horizontal_alignment = 1
+autowrap_mode = 2
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="Label3" type="Label" parent="Subtitles"]
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -521.0
+offset_top = -100.0
+offset_right = 521.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.696375, 0.6525, 1)
+theme_override_fonts/font = ExtResource("30")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rer4i")
+text = "Such was the horror that befell us, unprepared and unsuspecting."
+horizontal_alignment = 1
+autowrap_mode = 2
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="Label4" type="Label" parent="Subtitles"]
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -396.0
+offset_top = -194.0
+offset_right = 396.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.696375, 0.6525, 1)
+theme_override_fonts/font = ExtResource("30")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rer4i")
+text = "Sound the horn and summon our champions.
+The time has come to rebuild and protect Tristram, to make our lands safe once again."
+horizontal_alignment = 1
+autowrap_mode = 2
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="ColorRect" type="ColorRect" parent="Subtitles"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CloseButton" parent="Subtitles" instance=ExtResource("31")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -66.0
+offset_right = -80.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Skip"
+
+[node name="Fireloop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("32")
+volume_db = -6.09
+autoplay = true
+bus = &"Sounds"
+
+[node name="Narrator1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("33")
+bus = &"Sounds"
+
+[node name="Narrator2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("34")
+bus = &"Sounds"
+
+[node name="Narrator3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("35")
+bus = &"Sounds"
+
+[node name="Narrator4" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("36")
+bus = &"Sounds"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_0wjy6")
+}
+autoplay = "intro"
+
+[connection signal="pressed" from="Subtitles/CloseButton" to="." method="_on_close_button_pressed"]
+
+[editable path="Village/YSorted/BuildingSmithy"]
+[editable path="Village/YSorted/BuildingPotionstore"]
+[editable path="Village/YSorted/BuildingHorn"]
+[editable path="Village/YSorted/BuildingChest"]
+[editable path="Village/YSorted/BuildingTavern"]
+[editable path="Village/YSorted/BuildingChapel"]

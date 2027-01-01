@@ -1,0 +1,804 @@
+[gd_scene load_steps=25 format=3 uid="uid://chg4l4qdlvclt"]
+
+[ext_resource type="Script" path="res://content/hero/village_hero/hero_tooltip.gd" id="1"]
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="2"]
+[ext_resource type="StyleBox" uid="uid://bmyinn8srl4qb" path="res://gui/hero_tooltip_box.tres" id="3"]
+[ext_resource type="FontFile" uid="uid://cn6b2vfela4tr" path="res://gui/fonts/PTSerif-Italic.ttf" id="4"]
+[ext_resource type="StyleBox" path="res://gui/hero_tooltip_line.tres" id="5"]
+[ext_resource type="Texture2D" uid="uid://du36kro22id7t" path="res://content/icons/charsheet_health.png" id="6"]
+[ext_resource type="Script" path="res://content/hero/village_hero/custom_tooltip.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://gii3n4tblu5a" path="res://content/icons/charsheet_atk.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://caq0yjy5428gp" path="res://content/icons/charsheet_gold.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://dfktmibbw3kwi" path="res://content/icons/charsheet_health_regen.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://b732jeqqfs3e7" path="res://content/icons/charsheet_armor.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://x6yc5lowonhs" path="res://content/icons/charsheet_dmg_red.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://2i0cf3u6jygi" path="res://content/icons/charsheet_evasion.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://b3ido5iv2t647" path="res://content/icons/charsheet_crit.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://c1u1rsyi6ttnh" path="res://content/icons/charsheet_hit.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://c4d58k3m05t3o" path="res://content/icons/charsheet_age.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://bpqcpl7y855gv" path="res://content/icons/charsheet_weapon.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://dvjhlpvkji1jx" path="res://content/icons/charsheet_ring.png" id="18"]
+[ext_resource type="Texture2D" uid="uid://bb6k7r6y2tegc" path="res://gui/cursors/mouse_grab.png" id="19"]
+[ext_resource type="Texture2D" uid="uid://bunm02pghl8wm" path="res://gui/icons/ui_char_bg.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://bwgd1n8m27gtj" path="res://content/icons/captain.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://r252eq3ivsnx" path="res://content/icons/rank_a.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://xr6rqctjr2x3" path="res://gui/icons/mouse_interaction.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://42bm2xqogeyf" path="res://gui/icons/char_ui_pointer.png" id="24"]
+
+[node name="hero_tooltip" type="Marker2D"]
+script = ExtResource("1")
+
+[node name="hero_hud" type="PanelContainer" parent="."]
+auto_translate_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = -112.0
+offset_right = 23.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2")
+theme_override_styles/panel = ExtResource("3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="hero_hud"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="hero_hud/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="FullBoxSpacer" type="Control" parent="hero_hud/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="name" type="Label" parent="hero_hud/VBoxContainer/HBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+text = "joe"
+horizontal_alignment = 1
+
+[node name="FoldActivity" type="Label" parent="hero_hud/VBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596774, 0.564223, 0.537097, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "activity"
+horizontal_alignment = 1
+
+[node name="fold_parent" type="VBoxContainer" parent="hero_hud/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="title" type="Label" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+modulate = Color(0.596774, 0.564223, 0.537097, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4")
+text = "The great pretender"
+horizontal_alignment = 1
+
+[node name="sep1" type="HSeparator" parent="hero_hud/VBoxContainer/fold_parent"]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = ExtResource("5")
+
+[node name="stats" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent"]
+layout_mode = 2
+
+[node name="stats_parent" type="VBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="grid" type="GridContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent"]
+layout_mode = 2
+columns = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer2"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Health"
+texture = ExtResource("6")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="HP" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer2"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "HP: "
+
+[node name="HPAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer2"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "HP"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer5"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Damage"
+texture = ExtResource("8")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Dmg" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer5"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Power:"
+
+[node name="DmgAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer5"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "DMG"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer4"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Gold in Chest"
+texture = ExtResource("9")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Gold" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer4"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Gold: "
+
+[node name="GoldAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/grid/HBoxContainer4"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "GOLD"
+
+[node name="DetailStats" type="GridContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+columns = 2
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer6"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Health Regeneration"
+texture = ExtResource("10")
+expand_mode = 2
+stretch_mode = 4
+script = ExtResource("7")
+
+[node name="HealthRegen" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer6"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "HP Regen:"
+
+[node name="HealthRegenAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer6"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Reg"
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer8"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Guard"
+texture = ExtResource("11")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Blockage" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer8"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Guard:"
+
+[node name="BlockageAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer8"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Armor"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer7"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Armor (Damage Reduction)"
+texture = ExtResource("12")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="DmgRed" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer7"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Armor:"
+
+[node name="DmgRedAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer7"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "DmgRed"
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer9"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Evasion"
+texture = ExtResource("13")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Evasion" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer9"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Evasion:"
+
+[node name="EvasionAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer9"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Evas"
+
+[node name="HBoxContainer11" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer11"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Critical Hit Chance"
+texture = ExtResource("14")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Crit" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer11"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Crit Chance:"
+
+[node name="CritAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer11"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Crit"
+
+[node name="HBoxContainer12" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer12"]
+auto_translate_mode = 1
+layout_mode = 2
+tooltip_text = "Hit Chance"
+texture = ExtResource("15")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Hit" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer12"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Hit Chance:"
+
+[node name="HitAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/DetailStats/HBoxContainer12"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Hit"
+
+[node name="HBoxContainer10" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent" groups=["detailed-stats"]]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/HBoxContainer10"]
+auto_translate_mode = 1
+modulate = Color(0.53, 0.53, 0.53, 1)
+layout_mode = 2
+tooltip_text = "Age"
+texture = ExtResource("16")
+expand_mode = 2
+script = ExtResource("7")
+
+[node name="Age" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/HBoxContainer10"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Age:"
+
+[node name="AgeAmount" type="Label" parent="hero_hud/VBoxContainer/fold_parent/stats/stats_parent/HBoxContainer10"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Age"
+
+[node name="title2" type="Label" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+modulate = Color(0.596774, 0.564223, 0.537097, 1)
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="NoItems" type="Label" parent="hero_hud/VBoxContainer/fold_parent"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "-"
+horizontal_alignment = 1
+
+[node name="wpn_parent" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/wpn_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+texture = ExtResource("17")
+expand_mode = 2
+
+[node name="wpn" type="Label" parent="hero_hud/VBoxContainer/fold_parent/wpn_parent"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "LONG WEAPON NAME"
+
+[node name="armor_parent" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/armor_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+texture = ExtResource("12")
+expand_mode = 2
+
+[node name="armor" type="Label" parent="hero_hud/VBoxContainer/fold_parent/armor_parent"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "LONG ARMOR NAME"
+
+[node name="ring_parent" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/ring_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+texture = ExtResource("18")
+expand_mode = 2
+
+[node name="ring" type="Label" parent="hero_hud/VBoxContainer/fold_parent/ring_parent"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "LONG RING NAME"
+
+[node name="comsumable_parent" type="HBoxContainer" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="hero_hud/VBoxContainer/fold_parent/comsumable_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+texture = ExtResource("19")
+expand_mode = 2
+
+[node name="consumable" type="Label" parent="hero_hud/VBoxContainer/fold_parent/comsumable_parent"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+text = "CONSUMABLE NAME"
+
+[node name="title3" type="Label" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+visible = false
+modulate = Color(0.596774, 0.564223, 0.537097, 1)
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "Traits"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="NoAttributes" type="Label" parent="hero_hud/VBoxContainer/fold_parent"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+visible = false
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "-"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="hero_hud/VBoxContainer/fold_parent"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="atr1" type="Label" parent="hero_hud/VBoxContainer/fold_parent/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "ATTRIBUTE 1"
+
+[node name="atr2" type="Label" parent="hero_hud/VBoxContainer/fold_parent/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "ATTRIBUTE 2"
+
+[node name="atr3" type="Label" parent="hero_hud/VBoxContainer/fold_parent/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "ATTRIBUTE 3"
+
+[node name="atr4" type="Label" parent="hero_hud/VBoxContainer/fold_parent/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "ATTRIBUTE 4"
+
+[node name="atr5" type="Label" parent="hero_hud/VBoxContainer/fold_parent/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "ATTRIBUTE 5"
+
+[node name="sep2" type="HSeparator" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = ExtResource("5")
+
+[node name="activity" type="Label" parent="hero_hud/VBoxContainer/fold_parent"]
+auto_translate_mode = 1
+modulate = Color(0.596078, 0.564706, 0.537255, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "ACTIVITY DESCRIPTION"
+
+[node name="party_parent" type="VBoxContainer" parent="hero_hud/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="sep4" type="HSeparator" parent="hero_hud/VBoxContainer/party_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = ExtResource("5")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="hero_hud/VBoxContainer/party_parent"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="title" type="Label" parent="hero_hud/VBoxContainer/party_parent/HBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.835294, 0.788235, 0.752941, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Party:"
+
+[node name="btn_kick" type="Button" parent="hero_hud/VBoxContainer/party_parent/HBoxContainer2"]
+layout_mode = 2
+text = "Kick"
+
+[node name="btn_swap" type="Button" parent="hero_hud/VBoxContainer/party_parent/HBoxContainer2"]
+auto_translate_mode = 1
+layout_mode = 2
+text = "Swap"
+
+[node name="charges" type="Label" parent="hero_hud/VBoxContainer/party_parent/HBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.835294, 0.788235, 0.752941, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "(x/y)"
+
+[node name="hire_parent" type="VBoxContainer" parent="hero_hud/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="sep5" type="HSeparator" parent="hero_hud/VBoxContainer/hire_parent"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = ExtResource("5")
+
+[node name="class_name" type="Label" parent="hero_hud/VBoxContainer/hire_parent"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.835294, 0.788235, 0.752941, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Class Name"
+horizontal_alignment = 1
+
+[node name="class_descr" type="Label" parent="hero_hud/VBoxContainer/hire_parent"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "CLASS DESCRIPTION"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="hero_hud/VBoxContainer/hire_parent"]
+layout_mode = 2
+alignment = 1
+
+[node name="btn_hire" type="Button" parent="hero_hud/VBoxContainer/hire_parent/HBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+text = "Hire (Xg)"
+
+[node name="btn_hire2" type="Button" parent="hero_hud/VBoxContainer/hire_parent/HBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+text = "Sponsor (Xg)"
+
+[node name="Icons" type="Node2D" parent="hero_hud"]
+unique_name_in_owner = true
+position = Vector2(0, 9)
+
+[node name="BG" type="Sprite2D" parent="hero_hud/Icons"]
+position = Vector2(-69, -36)
+scale = Vector2(3, 3)
+texture = ExtResource("20")
+centered = false
+
+[node name="Class" type="TextureRect" parent="hero_hud/Icons"]
+unique_name_in_owner = true
+offset_left = -66.0
+offset_top = -33.0
+offset_right = 6.0
+offset_bottom = 39.0
+texture = ExtResource("21")
+script = ExtResource("7")
+
+[node name="Rank" type="Sprite2D" parent="hero_hud/Icons"]
+unique_name_in_owner = true
+position = Vector2(-31.5, 60)
+scale = Vector2(3, 3)
+texture = ExtResource("22")
+
+[node name="MouseInteraction" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 0.901245, 0.79184, 1)
+position = Vector2(140, -318)
+scale = Vector2(3, 3)
+texture = ExtResource("23")
+hframes = 3
+frame = 2
+
+[node name="title2" type="Label" parent="."]
+auto_translate_mode = 1
+visible = false
+modulate = Color(0.75, 0.696375, 0.6525, 1)
+offset_left = -187.0
+offset_top = -330.0
+offset_right = 119.0
+offset_bottom = -307.0
+theme = ExtResource("2")
+text = "more"
+horizontal_alignment = 2
+
+[node name="rank_preview" type="Sprite2D" parent="."]
+position = Vector2(-14, -78)
+scale = Vector2(3, 3)
+texture = ExtResource("24")
+centered = false
+
+[connection signal="button_down" from="hero_hud/VBoxContainer/party_parent/HBoxContainer2/btn_kick" to="." method="_on_btn_kick_button_down"]
+[connection signal="button_down" from="hero_hud/VBoxContainer/party_parent/HBoxContainer2/btn_swap" to="." method="_on_btn_swap_button_down"]
+[connection signal="button_down" from="hero_hud/VBoxContainer/hire_parent/HBoxContainer/btn_hire" to="." method="_on_btn_hire_button_down"]
+[connection signal="button_down" from="hero_hud/VBoxContainer/hire_parent/HBoxContainer/btn_hire2" to="." method="_on_btn_hire_2_button_down"]

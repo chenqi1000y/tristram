@@ -1,0 +1,449 @@
+[gd_scene load_steps=41 format=3 uid="uid://sb6dbq3b3qi7"]
+
+[ext_resource type="Script" path="res://content/usable/building/upgradable_building.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://begnnhw6bnigv" path="res://content/village/buildings/smith_main_lvl0.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dmnpg25udlbke" path="res://content/village/buildings/smith_fg_lvl0.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://1yvdcf181h1m" path="res://content/combat/effects/smoke32x32px_sheet.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://etjga3n2dksm" path="res://content/combat/effects/smoke6x6px_sheet.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cc2j7ugtdmuew" path="res://content/village/buildings/smith_main_lvl1.png" id="6"]
+[ext_resource type="Shader" path="res://content/village/buildings/BuildingChapelGlow.gdshader" id="7"]
+[ext_resource type="Texture2D" uid="uid://bxcuhc8y3sqx1" path="res://content/village/buildings/smith_doorglow_1.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://s73eaq56mt7p" path="res://content/combat/effects/spotlight_7.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://cp6p8ryxob0yw" path="res://content/village/buildings/smith_main_lvl2.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://baew0tnfo1vro" path="res://content/village/buildings/smith_doorglow_2.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://cxc1gnds2ktdk" path="res://content/village/buildings/smith_main_lvl3.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://cn0btrs3vtcpb" path="res://content/village/buildings/smith_doorglow_3.png" id="13"]
+[ext_resource type="PackedScene" uid="uid://bq1fb60l07t5" path="res://content/usable/usable.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://vwbo6avl1o7p" path="res://content/usable/UsableHint.tscn" id="15"]
+[ext_resource type="AudioStream" uid="uid://cr5i24hljlth3" path="res://content/sounds/ui/sfx_upgrade.wav" id="16"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nnnd4"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_an3v5"]
+offsets = PackedFloat32Array(0, 0.0490566, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ksepe"]
+gradient = SubResource("Gradient_an3v5")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fuvrl"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40, 20, 1)
+angle_min = -360.0
+angle_max = 360.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(8, -10, 0)
+scale_min = 0.2
+scale_max = 0.3
+color = Color(1, 1, 1, 0.345098)
+color_ramp = SubResource("GradientTexture1D_ksepe")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5e7gn"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_x0dm5"]
+offsets = PackedFloat32Array(0, 0.0377358, 0.283019, 0.573585, 1)
+colors = PackedColorArray(1, 1, 1, 0, 2, 0.5, 0.1, 1, 1, 0.326, 0.146, 0.872, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0qup4"]
+gradient = SubResource("Gradient_x0dm5")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6e3qs"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40, 20, 1)
+angle_min = -360.0
+angle_max = 360.0
+initial_velocity_min = 5.3
+initial_velocity_max = 32.5
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(0, -30, 0)
+scale_min = 0.2
+scale_max = 0.3
+color_ramp = SubResource("GradientTexture1D_0qup4")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="Gradient" id="Gradient_tvuj1"]
+colors = PackedColorArray(0.443548, 0.443548, 0.443548, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2ngcy"]
+frequency = 0.0063
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_66ft1"]
+seamless = true
+color_ramp = SubResource("Gradient_tvuj1")
+noise = SubResource("FastNoiseLite_2ngcy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_euj1j"]
+shader = ExtResource("7")
+shader_parameter/fog_speed = Vector2(0.1, 0.2)
+shader_parameter/fog_scale = Vector2(1, 1)
+shader_parameter/flicker_strength = 0.15
+shader_parameter/flicker_speed = 1.5
+shader_parameter/fog = SubResource("NoiseTexture2D_66ft1")
+
+[sub_resource type="Gradient" id="Gradient_21xgb"]
+offsets = PackedFloat32Array(0, 0.0377358, 0.283019, 0.573585, 1)
+colors = PackedColorArray(1, 1, 1, 0, 2, 0.5, 0.1, 1, 1, 0.326, 0.146, 0.872, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_migv5"]
+gradient = SubResource("Gradient_21xgb")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l0ca7"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(3.355, 1.71, 1)
+angle_min = -360.0
+angle_max = 360.0
+initial_velocity_min = 5.3
+initial_velocity_max = 32.5
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(0, -30, 0)
+scale_min = 0.2
+scale_max = 0.3
+color_ramp = SubResource("GradientTexture1D_migv5")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qc3s"]
+shader = ExtResource("7")
+shader_parameter/fog_speed = Vector2(0.1, 0.2)
+shader_parameter/fog_scale = Vector2(0.3, 0.3)
+shader_parameter/flicker_strength = 0.1
+shader_parameter/flicker_speed = 10.0
+shader_parameter/fog = SubResource("NoiseTexture2D_66ft1")
+
+[sub_resource type="Gradient" id="Gradient_qy26k"]
+offsets = PackedFloat32Array(0, 0.0490566, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ybgqm"]
+gradient = SubResource("Gradient_qy26k")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wxvt6"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(0, 3, 1)
+angle_min = -360.0
+angle_max = 360.0
+spread = 0.0
+initial_velocity_min = 5.3
+initial_velocity_max = 32.5
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(30.08, -30, 0)
+scale_min = 0.2
+scale_max = 0.3
+color = Color(1, 1, 1, 0.345098)
+color_ramp = SubResource("GradientTexture1D_ybgqm")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="Gradient" id="Gradient_nj0hs"]
+colors = PackedColorArray(0.415323, 0.415323, 0.415323, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rdjih"]
+gradient = SubResource("Gradient_nj0hs")
+
+[sub_resource type="Gradient" id="Gradient_lj6na"]
+offsets = PackedFloat32Array(0, 0.0490566, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cd35d"]
+gradient = SubResource("Gradient_lj6na")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kxhe0"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 0.845, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 70.0
+emission_ring_inner_radius = 0.0
+angle_min = -360.0
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(5, -10, 0)
+damping_max = 100.0
+scale_min = 0.8
+scale_max = 1.2
+color = Color(1, 1, 1, 0.345098)
+color_ramp = SubResource("GradientTexture1D_cd35d")
+color_initial_ramp = SubResource("GradientTexture1D_rdjih")
+hue_variation_min = -0.02
+hue_variation_max = 0.02
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 0.3
+
+[node name="BuildingSmithy" type="Node2D"]
+script = ExtResource("1")
+building_name = "smith"
+building_name_label = "Smithy"
+building_hint_destroyed = "Sells weapons and armor to the heroes."
+building_hint_upgrade = "Offer higher quality armor and weapons."
+
+[node name="Level0" type="Node2D" parent="."]
+visible = false
+position = Vector2(-121, -107)
+
+[node name="SmithMain" type="Sprite2D" parent="Level0"]
+texture = ExtResource("2")
+centered = false
+
+[node name="SmithMain2" type="Sprite2D" parent="Level0"]
+z_index = 2
+texture = ExtResource("3")
+centered = false
+
+[node name="Smoke2" type="GPUParticles2D" parent="Level0"]
+modulate = Color(0, 0, 0, 1)
+z_index = 2
+material = SubResource("CanvasItemMaterial_nnnd4")
+position = Vector2(102, 85.67)
+amount = 40
+process_material = SubResource("ParticleProcessMaterial_fuvrl")
+texture = ExtResource("4")
+lifetime = 4.0
+draw_order = 2
+
+[node name="Forge3" type="GPUParticles2D" parent="Level0"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_5e7gn")
+position = Vector2(107, 83)
+rotation = -1.57079
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_6e3qs")
+texture = ExtResource("5")
+lifetime = 1.5
+
+[node name="Level1" type="Node2D" parent="."]
+position = Vector2(-121, -107)
+
+[node name="SmithMain" type="Sprite2D" parent="Level1"]
+texture = ExtResource("6")
+centered = false
+
+[node name="SmithMain2" type="Sprite2D" parent="Level1"]
+z_index = 2
+texture = ExtResource("6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 212, 62)
+
+[node name="SmithDoorglow" type="Sprite2D" parent="Level1"]
+modulate = Color(1, 1, 1, 0.702)
+z_index = 1
+material = SubResource("ShaderMaterial_euj1j")
+texture = ExtResource("8")
+centered = false
+
+[node name="Forge" type="GPUParticles2D" parent="Level1"]
+material = SubResource("CanvasItemMaterial_5e7gn")
+position = Vector2(48, 133)
+rotation = -0.541765
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_l0ca7")
+texture = ExtResource("5")
+lifetime = 1.5
+local_coords = true
+
+[node name="ForgeFlicker" type="Sprite2D" parent="Level1"]
+modulate = Color(1, 0.522871, 0.217981, 1)
+material = SubResource("ShaderMaterial_1qc3s")
+position = Vector2(50, 133)
+scale = Vector2(0.164063, 0.164063)
+texture = ExtResource("9")
+
+[node name="Smoke" type="GPUParticles2D" parent="Level1"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_nnnd4")
+position = Vector2(72, 62)
+rotation = -1.57079
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_wxvt6")
+texture = ExtResource("4")
+lifetime = 4.0
+draw_order = 2
+
+[node name="Level2" type="Node2D" parent="."]
+visible = false
+position = Vector2(-121, -107)
+
+[node name="SmithMain" type="Sprite2D" parent="Level2"]
+texture = ExtResource("10")
+centered = false
+
+[node name="SmithMain2" type="Sprite2D" parent="Level2"]
+z_index = 2
+texture = ExtResource("10")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 212, 62)
+
+[node name="SmithDoorglow" type="Sprite2D" parent="Level2"]
+modulate = Color(1, 1, 1, 0.702)
+z_index = 1
+material = SubResource("ShaderMaterial_euj1j")
+texture = ExtResource("11")
+centered = false
+
+[node name="Forge" type="GPUParticles2D" parent="Level2"]
+material = SubResource("CanvasItemMaterial_5e7gn")
+position = Vector2(48, 133)
+rotation = -0.541765
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_l0ca7")
+texture = ExtResource("5")
+lifetime = 1.5
+local_coords = true
+
+[node name="Smoke" type="GPUParticles2D" parent="Level2"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_nnnd4")
+position = Vector2(79, 51)
+rotation = -1.57079
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_wxvt6")
+texture = ExtResource("4")
+lifetime = 4.0
+draw_order = 2
+
+[node name="ForgeFlicker" type="Sprite2D" parent="Level2"]
+modulate = Color(1, 0.522871, 0.217981, 1)
+material = SubResource("ShaderMaterial_1qc3s")
+position = Vector2(50, 133)
+scale = Vector2(0.164063, 0.164063)
+texture = ExtResource("9")
+
+[node name="Level3" type="Node2D" parent="."]
+visible = false
+position = Vector2(-121, -107)
+
+[node name="SmithMain" type="Sprite2D" parent="Level3"]
+texture = ExtResource("12")
+centered = false
+
+[node name="SmithMain2" type="Sprite2D" parent="Level3"]
+z_index = 2
+texture = ExtResource("12")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 212, 85)
+
+[node name="SmithDoorglow" type="Sprite2D" parent="Level3"]
+modulate = Color(1, 1, 1, 0.702)
+z_index = 1
+material = SubResource("ShaderMaterial_euj1j")
+texture = ExtResource("13")
+centered = false
+
+[node name="Forge" type="GPUParticles2D" parent="Level3"]
+material = SubResource("CanvasItemMaterial_5e7gn")
+position = Vector2(48, 133)
+rotation = -0.541765
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_l0ca7")
+texture = ExtResource("5")
+lifetime = 1.5
+local_coords = true
+
+[node name="Smoke" type="GPUParticles2D" parent="Level3"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_nnnd4")
+position = Vector2(74, 24)
+rotation = -1.57079
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_wxvt6")
+texture = ExtResource("4")
+lifetime = 4.0
+draw_order = 2
+
+[node name="Forge2" type="GPUParticles2D" parent="Level3"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_5e7gn")
+position = Vector2(74, 24)
+rotation = -1.57079
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_l0ca7")
+texture = ExtResource("5")
+lifetime = 1.5
+
+[node name="ForgeFlicker2" type="Sprite2D" parent="Level3"]
+modulate = Color(1, 0.522871, 0.217981, 1)
+material = SubResource("ShaderMaterial_1qc3s")
+position = Vector2(50, 133)
+scale = Vector2(0.164063, 0.164063)
+texture = ExtResource("9")
+
+[node name="Upgrade" type="GPUParticles2D" parent="."]
+z_index = 2
+material = SubResource("CanvasItemMaterial_nnnd4")
+position = Vector2(-15, -1)
+emitting = false
+amount = 300
+process_material = SubResource("ParticleProcessMaterial_kxhe0")
+texture = ExtResource("4")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-400, -400, 800, 800)
+draw_order = 2
+
+[node name="Usable" parent="." node_paths=PackedStringArray("usableHintNode") instance=ExtResource("14")]
+position = Vector2(2, 23)
+visibleOnFocus = NodePath("Marker2D")
+usableHintNode = NodePath("UsableHint")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Usable"]
+position = Vector2(13, 4)
+polygon = PackedVector2Array(2, -14, 20, 10, -37, 8)
+
+[node name="click" type="CollisionPolygon2D" parent="Usable"]
+position = Vector2(17, -73)
+polygon = PackedVector2Array(-79, 26, -67, 5, -22, -7, 2, 16, 2, 61, -46, 88, -77, 73)
+
+[node name="Marker2D" type="Marker2D" parent="Usable"]
+
+[node name="UsableHint" parent="Usable" node_paths=PackedStringArray("tooltip_pos") instance=ExtResource("15")]
+position = Vector2(10, 5)
+tooltip_pos = NodePath("../ToolTipPosition")
+
+[node name="ToolTipPosition" type="Marker2D" parent="Usable"]
+position = Vector2(10, -90)
+
+[node name="PurchaseSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-154, -403)
+stream = ExtResource("16")
+
+[connection signal="pressed_tooltip_button" from="Usable/UsableHint" to="." method="_on_usable_hint_pressed_tooltip_button"]

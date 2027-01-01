@@ -1,0 +1,307 @@
+[gd_scene load_steps=30 format=3 uid="uid://d34whq6fl4uh0"]
+
+[ext_resource type="Script" path="res://content/dungeon/DungeonLevel.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://oyigufllq083" path="res://content/sounds/DungeonBoom.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://be7lfhd5t2spe" path="res://content/sounds/ui/wing.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://dewftiow2c43b" path="res://content/sounds/ChestOpen or room clear.wav" id="4"]
+[ext_resource type="Texture2D" uid="uid://v8nb4ebagrp8" path="res://content/dungeon/dungeon_3_bg.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cut6gmyoqi2s0" path="res://content/dungeon/dungeon_2.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://de1gtjts5mfec" path="res://content/dungeon/dungeon_2_start_down_back.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dsfoxiuyywb5u" path="res://content/dungeon/dungeon_2_start_down_front.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://bv7jkrao7keqo" path="res://content/dungeon/dungeon_top.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bdo4b250m0l4l" path="res://content/dungeon/dungeon_1.png" id="10"]
+[ext_resource type="AudioStream" uid="uid://d3k3xwqq2fpwp" path="res://content/sounds/coins.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://cdt1lg5i16hp4" path="res://content/sounds/BellRing01.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://dl1jhx4y5op7" path="res://content/sounds/amb/amb_dungeon.wav" id="13"]
+[ext_resource type="PackedScene" uid="uid://bekt1mmektfby" path="res://content/dungeon/ui/CharacterDisplay.tscn" id="14"]
+
+[sub_resource type="Gradient" id="Gradient_sck0r"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.864407, 1)
+colors = PackedColorArray(0.00392157, 0.00392157, 0.145098, 0, 0.00112444, 0.00113113, 0.0362903, 1, 0, 0, 0.0352941, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_22s1n"]
+gradient = SubResource("Gradient_sck0r")
+width = 1024
+
+[sub_resource type="Gradient" id="Gradient_f2guy"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0.0352941, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w1ifk"]
+gradient = SubResource("Gradient_f2guy")
+width = 1024
+
+[sub_resource type="Curve2D" id="Curve2D_63c87"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -20, -31, 0, 0, 0, 0, 123.69, 120, 0, 0, 0, 0, 1761, 120)
+}
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_0bpqh"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0903955, 0.923729, 1)
+colors = PackedColorArray(0, 0, 0.0352941, 1, 0.00392157, 0.00392157, 0.145098, 0, 0.00392157, 0.00392157, 0.145098, 0, 0.00112444, 0.00113113, 0.0362903, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vl24q"]
+gradient = SubResource("Gradient_0bpqh")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Shader" id="Shader_yldad"]
+code = "shader_type canvas_item;
+
+uniform sampler2D gradient : hint_default_black; // It can be whatever palette you want
+uniform float intensity = 0.1;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+
+
+void fragment(){
+	vec4 col = texture(SCREEN_TEXTURE,SCREEN_UV);
+	float lum = dot(col.rgb,vec3(0.2126,0.7152,0.0722)); // luminance
+	col = mix(col, texture(gradient,vec2(lum,0)), intensity);
+	COLOR = col;
+}"
+
+[sub_resource type="Gradient" id="Gradient_5mxk2"]
+offsets = PackedFloat32Array(0, 0.339623, 0.720755, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.428796, 0.0935169, 0.0120457, 1, 0.91, 0.471323, 0.15653, 1, 1, 0.738287, 0.425081, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sl7uv"]
+gradient = SubResource("Gradient_5mxk2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4au26"]
+shader = SubResource("Shader_yldad")
+shader_parameter/intensity = 0.3
+shader_parameter/gradient = SubResource("GradientTexture1D_sl7uv")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_m0c10"]
+random_pitch = 1.15
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("11")
+stream_0/weight = 1.0
+
+[sub_resource type="Gradient" id="Gradient_4s3io"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7ajgc"]
+gradient = SubResource("Gradient_4s3io")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_prci2"]
+content_margin_left = 20.0
+texture = SubResource("GradientTexture2D_7ajgc")
+
+[node name="DungeonLevel" type="Control"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 326)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1288.0
+offset_bottom = 154.0
+size_flags_vertical = 0
+script = ExtResource("1")
+
+[node name="FailSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2")
+bus = &"Crit"
+
+[node name="WinBossSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+volume_db = 8.902
+pitch_scale = 1.18
+bus = &"Crit"
+
+[node name="WinFightSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+bus = &"Crit"
+
+[node name="DungeonBase" type="Node2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(2, 2)
+
+[node name="VisualsBBG" type="Parallax2D" parent="DungeonBase"]
+unique_name_in_owner = true
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="DungeonBG" type="Sprite2D" parent="DungeonBase/VisualsBBG"]
+z_index = -1
+position = Vector2(478, 76)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+
+[node name="VisualsBG" type="Parallax2D" parent="DungeonBase"]
+unique_name_in_owner = true
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="DungeonBG" type="Sprite2D" parent="DungeonBase/VisualsBG"]
+z_index = -1
+position = Vector2(478, 76)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+
+[node name="Dungeon2StartDownBack" type="Sprite2D" parent="DungeonBase"]
+position = Vector2(68, 70)
+scale = Vector2(2, 2)
+texture = ExtResource("7")
+
+[node name="Groups" type="Node2D" parent="DungeonBase"]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Dungeon2StartDownFront" type="Sprite2D" parent="DungeonBase"]
+z_index = 1
+position = Vector2(68, 70)
+scale = Vector2(2, 2)
+texture = ExtResource("8")
+
+[node name="VisualsFG" type="Parallax2D" parent="DungeonBase"]
+unique_name_in_owner = true
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="DungeonFG" type="Sprite2D" parent="DungeonBase/VisualsFG"]
+z_index = 20
+position = Vector2(478, 90)
+scale = Vector2(2, 2)
+texture = ExtResource("9")
+
+[node name="FogOfWar" type="Sprite2D" parent="DungeonBase"]
+unique_name_in_owner = true
+z_index = 20
+position = Vector2(219, 71)
+scale = Vector2(0.118695, 215)
+texture = SubResource("GradientTexture1D_22s1n")
+
+[node name="DenseFog" type="Sprite2D" parent="DungeonBase/FogOfWar"]
+position = Vector2(8344.9, 0)
+scale = Vector2(15.2987, 1)
+texture = SubResource("GradientTexture1D_w1ifk")
+
+[node name="FogOfWar3" type="Sprite2D" parent="DungeonBase/FogOfWar"]
+unique_name_in_owner = true
+position = Vector2(-5200, 0.04)
+rotation = -3.14159
+scale = Vector2(3.69006, 1.00003)
+skew = 0.00804687
+texture = SubResource("GradientTexture1D_22s1n")
+
+[node name="DenseFog" type="Sprite2D" parent="DungeonBase/FogOfWar/FogOfWar3"]
+position = Vector2(8344.9, 0)
+scale = Vector2(15.2987, 1)
+texture = SubResource("GradientTexture1D_w1ifk")
+
+[node name="FogOfWar2" type="Sprite2D" parent="DungeonBase"]
+unique_name_in_owner = true
+position = Vector2(60, 71)
+rotation = -3.14159
+scale = Vector2(0.118695, 215)
+texture = SubResource("GradientTexture1D_22s1n")
+
+[node name="Lane" type="Path2D" parent="DungeonBase"]
+unique_name_in_owner = true
+z_index = 1
+curve = SubResource("Curve2D_63c87")
+
+[node name="ColorRect" type="ColorRect" parent="DungeonBase/Lane"]
+visible = false
+offset_left = 1237.0
+offset_top = 96.0
+offset_right = 1242.0
+offset_bottom = 145.0
+color = Color(0.117647, 0.470588, 0, 1)
+
+[node name="Edge" type="TextureRect" parent="."]
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0.294118)
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_vl24q")
+
+[node name="ColorEffect" type="TextureRect" parent="."]
+z_index = 2
+material = SubResource("ShaderMaterial_4au26")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10")
+expand_mode = 2
+
+[node name="coinSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_m0c10")
+volume_db = -9.839
+
+[node name="WinBossSound2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+
+[node name="BossAppearSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12")
+volume_db = 7.027
+
+[node name="WinFightSound2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+volume_db = -3.279
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13")
+volume_db = -7.964
+autoplay = true
+
+[node name="CharacterInfoPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_prci2")
+
+[node name="CharacterInfo" type="VBoxContainer" parent="CharacterInfoPanel"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+z_index = 100
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CharacterInfoPanel/CharacterInfo"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hero1" parent="CharacterInfoPanel/CharacterInfo" instance=ExtResource("14")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hero2" parent="CharacterInfoPanel/CharacterInfo" instance=ExtResource("14")]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hero3" parent="CharacterInfoPanel/CharacterInfo" instance=ExtResource("14")]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hero4" parent="CharacterInfoPanel/CharacterInfo" instance=ExtResource("14")]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Hero5" parent="CharacterInfoPanel/CharacterInfo" instance=ExtResource("14")]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4

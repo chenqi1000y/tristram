@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://rlvpk1h351hq"]
+
+[ext_resource type="Texture2D" uid="uid://5cbxdi54djvf" path="res://content/village/buildings/board_main_lvl0.png" id="1"]
+[ext_resource type="Script" path="res://content/village/buildings/board_interaction.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bq1fb60l07t5" path="res://content/usable/usable.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://vwbo6avl1o7p" path="res://content/usable/UsableHint.tscn" id="4"]
+[ext_resource type="AudioStream" uid="uid://um6vkb8nrgka" path="res://content/sounds/Music/bell_2.wav" id="5"]
+
+[node name="BuildingBoard" type="Node2D"]
+
+[node name="BoardMainLvl0" type="Sprite2D" parent="."]
+position = Vector2(-17, -33)
+texture = ExtResource("1")
+centered = false
+
+[node name="board_interaction" type="Marker2D" parent="."]
+position = Vector2(11, -7)
+script = ExtResource("2")
+
+[node name="Usable" parent="board_interaction" node_paths=PackedStringArray("usableHintNode") instance=ExtResource("3")]
+visibleOnFocus = NodePath("")
+usableHintNode = NodePath("UsableHint")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="board_interaction/Usable"]
+position = Vector2(-9, 9)
+polygon = PackedVector2Array(-15, -2, -9, 12, 10, 10, 12, -2)
+
+[node name="click" type="CollisionPolygon2D" parent="board_interaction/Usable"]
+position = Vector2(17, -73)
+polygon = PackedVector2Array(-41, 79, -14, 79, -10, 52, -43, 52)
+
+[node name="UsableHint" parent="board_interaction/Usable" instance=ExtResource("4")]
+position = Vector2(-7, 14)
+title = "Gather Heroes"
+button_text = "Ring Bell"
+text = "Gather your heroes here to form parties and venture into the dungeon."
+
+[node name="BellSound" type="AudioStreamPlayer" parent="board_interaction"]
+stream = ExtResource("5")
+volume_db = -2.811
+bus = &"Sounds"
+
+[connection signal="pressed_tooltip_button" from="board_interaction/Usable/UsableHint" to="board_interaction" method="_on_usable_hint_pressed_tooltip_button"]

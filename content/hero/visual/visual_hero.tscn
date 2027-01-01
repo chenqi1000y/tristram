@@ -1,0 +1,209 @@
+[gd_scene load_steps=31 format=3 uid="uid://cuiwav2bxc3ts"]
+
+[ext_resource type="Script" path="res://content/hero/visual/visual_hero.gd" id="1"]
+[ext_resource type="Shader" path="res://content/hero/visual/smoothed_vertex_displace.gdshader" id="2"]
+[ext_resource type="SpriteFrames" uid="uid://uii5044y3sx5" path="res://content/hero/visual/hero_frames.tres" id="3"]
+[ext_resource type="AudioStream" uid="uid://djoeo7pu1r284" path="res://content/sounds/jump.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://k28bb5sbbck1" path="res://content/sounds/Jump2.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://cs3c51lrp526i" path="res://content/sounds/Water Splash 1.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://caupo0lkxb4r6" path="res://content/sounds/Water Splash 2.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://t0x587vitymc" path="res://content/sounds/Water Splash 3.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://bodlv16e0v6xg" path="res://content/sounds/npc_01.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://cy1r80gbtkvtl" path="res://content/sounds/npc_02.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://ddu4k8gsw22wi" path="res://content/sounds/npc_03.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://m26qhjxkoart" path="res://content/sounds/npc_04.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://bioyg3cbc3ojn" path="res://content/sounds/npc_05.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://ccth0rvndyx8f" path="res://content/sounds/npc_06.wav" id="14"]
+
+[sub_resource type="Curve" id="Curve_m2ht5"]
+_data = [Vector2(0, 1), 0.0, -1.98819, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fwoxq"]
+curve = SubResource("Curve_m2ht5")
+
+[sub_resource type="Curve" id="Curve_v1e8w"]
+min_value = 1.0
+max_value = 3.0
+_data = [Vector2(0, 1), 0.0, 3.85988, 0, 0, Vector2(1, 3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_kxb1x"]
+curve = SubResource("Curve_v1e8w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ilv4d"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2, 0, 1)
+direction = Vector3(0, -1, 0)
+gravity = Vector3(0, 0, 0)
+scale_min = 0.08
+scale_max = 0.12
+scale_curve = SubResource("CurveTexture_kxb1x")
+alpha_curve = SubResource("CurveTexture_fwoxq")
+
+[sub_resource type="Gradient" id="Gradient_kp882"]
+offsets = PackedFloat32Array(0.680791, 0.751412, 0.926554, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_32ogu"]
+gradient = SubResource("Gradient_kp882")
+width = 128
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_4hwjh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.915254, 0.963277)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.360784, 1, 1, 1, 0.164706)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jysc1"]
+gradient = SubResource("Gradient_4hwjh")
+width = 40
+height = 42
+fill_to = Vector2(0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gs5b0"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+shader_parameter/deformation = Vector2(0, 0)
+shader_parameter/sideWaysDeformationFactor = -2.52
+shader_parameter/knockbackFactor = 0.0
+shader_parameter/smoothing_factor = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i563e"]
+random_pitch = 2.61
+random_volume_offset_db = 5.23
+streams_count = 2
+stream_0/stream = ExtResource("4")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("5")
+stream_1/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_feqkb"]
+random_pitch = 1.15
+random_volume_offset_db = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("6")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("7")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("8")
+stream_2/weight = 1.0
+
+[sub_resource type="Curve" id="Curve_x2np2"]
+_data = [Vector2(0, 1), 0.0, -1.98819, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1ndqp"]
+curve = SubResource("Curve_x2np2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e2b4w"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 1, 1)
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 30.45
+initial_velocity_max = 61.3
+gravity = Vector3(0, 150, 0)
+alpha_curve = SubResource("CurveTexture_1ndqp")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nss5e"]
+random_pitch = 1.74
+random_volume_offset_db = 2.57
+streams_count = 6
+stream_0/stream = ExtResource("9")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("10")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("11")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("12")
+stream_3/weight = 1.0
+stream_4/stream = ExtResource("13")
+stream_4/weight = 1.0
+stream_5/stream = ExtResource("14")
+stream_5/weight = 1.0
+
+[node name="VisualCharacter" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Ripples" type="GPUParticles2D" parent="."]
+modulate = Color(0.74902, 0.933333, 1, 1)
+z_index = -2
+position = Vector2(0, -7)
+emitting = false
+amount = 4
+process_material = SubResource("ParticleProcessMaterial_ilv4d")
+texture = SubResource("GradientTexture2D_32ogu")
+trail_lifetime = 0.5
+
+[node name="Waterclip" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-20, -45)
+texture = SubResource("GradientTexture2D_jysc1")
+centered = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Waterclip"]
+unique_name_in_owner = true
+texture_filter = 2
+material = SubResource("ShaderMaterial_gs5b0")
+position = Vector2(20, 45)
+sprite_frames = ExtResource("3")
+animation = &"player_idle"
+offset = Vector2(1.5, -8)
+
+[node name="jumpSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_i563e")
+volume_db = -6.559
+pitch_scale = 1.63
+max_polyphony = 2
+bus = &"Sounds"
+
+[node name="SplashSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_feqkb")
+volume_db = -20.0
+max_polyphony = 2
+bus = &"Sounds"
+
+[node name="Splash" type="GPUParticles2D" parent="."]
+modulate = Color(0.74902, 0.933333, 1, 1)
+z_index = -2
+position = Vector2(0, -7)
+emitting = false
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_e2b4w")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.8
+
+[node name="CommentBox" type="Marker2D" parent="."]
+position = Vector2(0, -21)
+
+[node name="Speechbox" type="Label" parent="CommentBox"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+z_index = 50
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -93.0
+offset_top = -23.0
+offset_right = 93.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="actionSound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_nss5e")
+max_polyphony = 3
+panning_strength = 0.2

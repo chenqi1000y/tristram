@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=3 uid="uid://cib5ftv1adudy"]
+
+[ext_resource type="Script" path="res://content/usable/building/gold_stash.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bq1fb60l07t5" path="res://content/usable/usable.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://vwbo6avl1o7p" path="res://content/usable/UsableHint.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://c767ofbbg5fp" path="res://content/dungeon/CoinStack.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://dhm074yqwosuc" path="res://content/village/buildings/chest_main_lvl0.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cj20gc4fancoc" path="res://content/village/buildings/chest_front_lvl0.png" id="6"]
+
+[node name="BuildingChest" type="Node2D"]
+z_index = -1
+y_sort_enabled = true
+
+[node name="Coins" type="Node2D" parent="."]
+position = Vector2(0, -4)
+
+[node name="gold_stacks_interaction" type="Marker2D" parent="." node_paths=PackedStringArray("stacks")]
+position = Vector2(-5, 2)
+script = ExtResource("1")
+stacks = [NodePath("CoinStackFront"), NodePath("CoinStackFront2"), NodePath("CoinStackFront3"), NodePath("CoinStackMid"), NodePath("CoinStackFront4"), NodePath("CoinStackMid2"), NodePath("CoinStackBack"), NodePath("CoinStackBack2"), NodePath("CoinStackBack3"), NodePath("CoinStackBack4")]
+
+[node name="Usable" parent="gold_stacks_interaction" node_paths=PackedStringArray("usableHintNode") instance=ExtResource("2")]
+visibleOnFocus = NodePath("Marker2D")
+usableHintNode = NodePath("UsableHint")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="gold_stacks_interaction/Usable"]
+position = Vector2(-9, 9)
+polygon = PackedVector2Array(18, -29, 36, -29, 42, 10, 10, 13, -16, 6, -8, -22)
+
+[node name="Marker2D" type="Marker2D" parent="gold_stacks_interaction/Usable"]
+
+[node name="UsableHint" parent="gold_stacks_interaction/Usable" node_paths=PackedStringArray("tooltip_pos") instance=ExtResource("3")]
+position = Vector2(-1, 13)
+tooltip_pos = NodePath("../ToolTipPosition")
+text = "You earn gold through taxation.
+When heroes retrieve gold from the dungeon or buy items in the village, you'll get a small share of that."
+
+[node name="ToolTipPosition" type="Marker2D" parent="gold_stacks_interaction/Usable"]
+position = Vector2(0, -46)
+
+[node name="CoinStackBack" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(21, 1)
+
+[node name="CoinStackBack2" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(5, -10)
+
+[node name="CoinStackBack3" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(11, -16)
+
+[node name="CoinStackBack4" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(-7, -4)
+
+[node name="ChestMainLvl" type="Sprite2D" parent="gold_stacks_interaction"]
+position = Vector2(-17, 0)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(0, -28)
+
+[node name="CoinStackMid" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(11, -7)
+
+[node name="CoinStackMid2" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(8, -5)
+
+[node name="ChestFrontLvl1" type="Sprite2D" parent="gold_stacks_interaction"]
+position = Vector2(-17, 0)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(0, -28)
+
+[node name="CoinStackFront" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(13, 6)
+
+[node name="CoinStackFront2" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(21, 3)
+rotation = 3.14159
+scale = Vector2(1, -1)
+
+[node name="CoinStackFront3" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(38, 7)
+
+[node name="CoinStackFront4" parent="gold_stacks_interaction" instance=ExtResource("4")]
+position = Vector2(-7, 3)
+rotation = 3.14159
+scale = Vector2(1, -1)

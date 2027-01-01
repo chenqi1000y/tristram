@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://0qsq7wh1iv6f"]
+
+[ext_resource type="PackedScene" uid="uid://c8vgesaoh5s7j" path="res://content/audio/CharacterSounds.tscn" id="1"]
+[ext_resource type="AudioStream" uid="uid://oyigufllq083" path="res://content/sounds/DungeonBoom.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://cfompu8bc7tw6" path="res://content/sounds/Music/beholderappear.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://1qo5vhw82v73" path="res://content/sounds/Criti.wav" id="4"]
+
+[node name="CharacterSounds" instance=ExtResource("1")]
+
+[node name="AttackSound" parent="." index="0"]
+stream = ExtResource("2")
+volume_db = -7.964
+pitch_scale = 1.28
+bus = &"Sfx"
+
+[node name="ApproachSound" type="AudioStreamPlayer2D" parent="." index="4"]
+stream = ExtResource("3")
+volume_db = 10.306
+bus = &"Crit"
+
+[node name="DieSound" parent="." index="5"]
+stream = ExtResource("4")
+volume_db = 3.279
+pitch_scale = 0.72
+bus = &"Crit"
+
+[node name="FleeSound" parent="." index="6"]
+bus = &"Sfx"

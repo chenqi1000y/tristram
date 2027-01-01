@@ -1,0 +1,93 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://content/combat/effects/PopNumber.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b3qa00mc14d77" path="res://content/combat/effects/crit_particle.png" id="2"]
+[ext_resource type="FontFile" uid="uid://kg10tnygjcxi" path="res://gui/fonts/new/Kollektif-Bold.ttf" id="3"]
+[ext_resource type="Shader" path="res://content/hero/visual/smoothed_vertex_displace.gdshader" id="4"]
+[ext_resource type="Texture2D" uid="uid://cvee2hgkxftpk" path="res://content/icons/gold_icon_x2.png" id="5"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_icuwq"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_akvnk"]
+lifetime_randomness = 0.4
+particle_flag_align_y = true
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+spread = 180.0
+initial_velocity_min = 60.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+damping_min = 0.5
+damping_max = 0.5
+scale_min = 1.5
+scale_max = 2.5
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uo2ik"]
+shader = ExtResource("4")
+shader_parameter/deformation = Vector2(0, 0)
+shader_parameter/sideWaysDeformationFactor = -2.52
+shader_parameter/knockbackFactor = 0.0
+shader_parameter/smoothing_factor = 1.0
+
+[node name="PopNumber" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Crit" type="GPUParticles2D" parent="."]
+modulate = Color(1, 0.54902, 0, 1)
+material = SubResource("CanvasItemMaterial_icuwq")
+scale = Vector2(3, 3)
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_akvnk")
+texture = ExtResource("2")
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.9
+
+[node name="Label" type="Label" parent="."]
+custom_minimum_size = Vector2(200, 0)
+offset_left = -100.0
+offset_top = -13.0
+offset_right = 100.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 30
+text = "-12"
+horizontal_alignment = 1
+
+[node name="LabelWithIcon" type="Label" parent="."]
+auto_translate_mode = 1
+visible = false
+custom_minimum_size = Vector2(200, 0)
+offset_left = -204.0
+offset_top = -13.0
+offset_right = -4.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 30
+text = "-12"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+visible = false
+texture_filter = 2
+material = SubResource("ShaderMaterial_uo2ik")
+offset_left = -6.0
+offset_top = -17.0
+offset_right = 31.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("5")
+stretch_mode = 3

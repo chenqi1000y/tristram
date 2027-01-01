@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://content/icons/rank_icon_gloss.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/shine_color = Color(0.0524194, 0.0508468, 0.046129, 1)
+shader_parameter/shine_speed = 2.6
+shader_parameter/shine_size = 0.01

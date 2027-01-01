@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" uid="uid://cjsebwulkcekr" path="res://content/combat/effects/arrow.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3coe2"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 14, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00ypy"]
+atlas = ExtResource("1")
+region = Rect2(0, 5, 14, 5)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3coe2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00ypy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]

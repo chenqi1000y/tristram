@@ -1,0 +1,279 @@
+[gd_scene load_steps=8 format=3 uid="uid://dd0a3wq1mmd3l"]
+
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="1"]
+[ext_resource type="Script" path="res://systems/options/OptionsPanel.gd" id="2"]
+[ext_resource type="StyleBox" uid="uid://yhc6mthtqh6t" path="res://gui/hero_tooltip_box_big_extra_margin.tres" id="3"]
+[ext_resource type="FontFile" uid="uid://0kcfuajj8vog" path="res://gui/fonts/FontLarge.tres" id="4"]
+[ext_resource type="FontFile" uid="uid://dksxqrg32ybud" path="res://gui/fonts/FontSmall.tres" id="5"]
+[ext_resource type="PackedScene" uid="uid://bu1jc25xqe1l7" path="res://gui/styled_button.tscn" id="6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_khvfq"]
+
+[node name="OptionsPanel" type="CenterContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer"]
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Options"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_khvfq")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/PanelContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+
+[node name="Box" type="HBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="BoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VideoSettingsLabel" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer"]
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Video"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="ButtonFullscreen" type="Button" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Fullscreen"
+
+[node name="ButtonWindowed" type="Button" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/GridContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Windowed"
+
+[node name="ButtonVsync" type="CheckBox" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vsync enabled"
+
+[node name="Spacer" type="Control" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label10" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4")
+text = "options.game.screenshake"
+
+[node name="Label11" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/VBoxContainer2"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5")
+text = "options.game.screenshake.shakeintensity"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/VBoxContainer2"]
+auto_translate_mode = 1
+layout_mode = 2
+alignment = 1
+
+[node name="ShakeIntensitySlider" type="HSlider" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/VBoxContainer2/HBoxContainer3"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="ShakeIntensityLabel" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/VBoxContainer2/HBoxContainer3"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(65, 0)
+layout_mode = 2
+text = "100%"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box"]
+auto_translate_mode = 1
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label7" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+text = "options.audio.volumes.mastervolume"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer3"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="MasterVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer3"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "10"
+
+[node name="Label4" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+text = "options.audio.volumes.musicvolume"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer4"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer4"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "10"
+
+[node name="Label5" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+text = "options.audio.volumes.soundvolume"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="SoundVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer5"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="SoundVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer5"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "10"
+
+[node name="Label8" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.834677, 0.78915, 0.75121, 1)
+layout_mode = 2
+text = "options.audio.volumes.ambiencevolume"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+
+[node name="AmbienceVolumeSlider" type="HSlider" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer7"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="AmbienceVolumeLabel" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer7"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "10"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ButtonCancel" parent="PanelContainer/VBoxContainer/HBoxContainer2" instance=ExtResource("6")]
+layout_mode = 2
+text = "Cancel"
+
+[node name="ButtonApply" parent="PanelContainer/VBoxContainer/HBoxContainer2" instance=ExtResource("6")]
+layout_mode = 2
+text = "Apply"
+
+[node name="SoundExample" type="AudioStreamPlayer" parent="."]
+
+[node name="GamepadStickDeadZoneTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/GridContainer/ButtonFullscreen" to="." method="_on_button_fullscreen_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/GridContainer/ButtonWindowed" to="." method="_on_button_windowed_pressed"]
+[connection signal="toggled" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/ButtonVsync" to="." method="toggleButtonSound"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/BoxContainer/VBoxContainer2/HBoxContainer3/ShakeIntensitySlider" to="." method="_on_ShakeIntensitySlider_value_changed"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer3/MasterVolumeSlider" to="." method="_on_MasterVolumeSlider_value_changed"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer4/MusicVolumeSlider" to="." method="_on_MusicVolumeSlider_value_changed"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer5/SoundVolumeSlider" to="." method="_on_SoundVolumeSlider_value_changed"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/PanelContainer/MarginContainer/Box/VBoxContainer/HBoxContainer7/AmbienceVolumeSlider" to="." method="_on_AmbienceVolumeSlider_value_changed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer2/ButtonCancel" to="." method="_on_ButtonCancel_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer2/ButtonApply" to="." method="_on_ButtonApply_pressed"]
+[connection signal="timeout" from="GamepadStickDeadZoneTimer" to="." method="_on_GamepadStickDeadZoneTimer_timeout"]

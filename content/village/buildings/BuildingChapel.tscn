@@ -1,0 +1,86 @@
+[gd_scene load_steps=14 format=3 uid="uid://b1688ievw6bsf"]
+
+[ext_resource type="Material" uid="uid://dqwrmxso2cjp" path="res://content/village/buildings/additive_canvas_item.material" id="1"]
+[ext_resource type="Texture2D" uid="uid://cxfqfsr7xaijf" path="res://content/village/buildings/chapel_floorglow.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bebblvtunr5dp" path="res://content/village/buildings/chapel_main_lvl0.png" id="3"]
+[ext_resource type="Shader" path="res://content/village/buildings/BuildingChapelGlow.gdshader" id="4"]
+[ext_resource type="Texture2D" uid="uid://cfxh1utbamwvp" path="res://content/village/buildings/chapel_doorglow.png" id="5"]
+[ext_resource type="Script" path="res://content/usable/building/dungeon_entrance_confirm.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://bq1fb60l07t5" path="res://content/usable/usable.tscn" id="7"]
+[ext_resource type="AudioStream" uid="uid://cayju4vognd0c" path="res://content/sounds/enter.wav" id="8"]
+[ext_resource type="PackedScene" uid="uid://vwbo6avl1o7p" path="res://content/usable/UsableHint.tscn" id="9"]
+
+[sub_resource type="Gradient" id="Gradient_tvuj1"]
+colors = PackedColorArray(0.233871, 0.233871, 0.233871, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2ngcy"]
+frequency = 0.0094
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_66ft1"]
+seamless = true
+color_ramp = SubResource("Gradient_tvuj1")
+noise = SubResource("FastNoiseLite_2ngcy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88xnl"]
+shader = ExtResource("4")
+shader_parameter/fog_speed = Vector2(0.1, 0.2)
+shader_parameter/fog_scale = Vector2(1, 1)
+shader_parameter/flicker_strength = 0.1
+shader_parameter/flicker_speed = 1.0
+shader_parameter/fog = SubResource("NoiseTexture2D_66ft1")
+
+[node name="BuildingChapel" type="Node2D"]
+position = Vector2(-102, -212)
+
+[node name="Level0" type="Node2D" parent="."]
+
+[node name="ChapelGlowFloor" type="Sprite2D" parent="Level0"]
+modulate = Color(1, 1, 1, 0.635294)
+material = ExtResource("1")
+texture = ExtResource("2")
+centered = false
+
+[node name="ChapelMain" type="Sprite2D" parent="Level0"]
+texture = ExtResource("3")
+centered = false
+
+[node name="ChapelGlow" type="Sprite2D" parent="Level0"]
+modulate = Color(1, 1, 1, 0.733333)
+z_index = 1
+material = SubResource("ShaderMaterial_88xnl")
+texture = ExtResource("5")
+centered = false
+
+[node name="enter_interaction" type="Marker2D" parent="." groups=["circle-fade-goal"]]
+position = Vector2(47, 217)
+script = ExtResource("6")
+
+[node name="Usable" parent="enter_interaction" node_paths=PackedStringArray("usableHintNode") instance=ExtResource("7")]
+visibleOnFocus = NodePath("Marker2D")
+usableHintNode = NodePath("UsableHint")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="enter_interaction/Usable"]
+position = Vector2(-9, 9)
+polygon = PackedVector2Array(58, -30, 42, 10, 10, 13, -26, 12, 18, -40)
+
+[node name="click" type="CollisionPolygon2D" parent="enter_interaction/Usable"]
+position = Vector2(17, -73)
+polygon = PackedVector2Array(-12, 33, 3, -9, 38, -109, 79, -38, 100, -2, 98, 66, 38, 84, -23, 78)
+
+[node name="Marker2D" type="Marker2D" parent="enter_interaction/Usable"]
+
+[node name="enterSound" type="AudioStreamPlayer2D" parent="enter_interaction/Usable"]
+stream = ExtResource("8")
+volume_db = 1.874
+
+[node name="UsableHint" parent="enter_interaction/Usable" node_paths=PackedStringArray("tooltip_pos") instance=ExtResource("9")]
+position = Vector2(0, 19)
+tooltip_pos = NodePath("../ToolTipPosition")
+title = "Enter the Dungeon"
+button_text = "Send the Heroes"
+text = "Let the eager parties venture into the dungeon to slay foes and find riches."
+
+[node name="ToolTipPosition" type="Marker2D" parent="enter_interaction/Usable"]
+position = Vector2(1, -76)
+
+[connection signal="pressed_tooltip_button" from="enter_interaction/Usable/UsableHint" to="enter_interaction" method="_on_usable_hint_pressed_tooltip_button"]

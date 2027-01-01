@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdu3t0aa3e3xt"]
+
+[ext_resource type="Texture2D" uid="uid://bt087fc6i03bn" path="res://content/village/buildings/fountain_main_lvl0.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bt05ojfocfjad" path="res://content/village/buildings/fountain_main_lvl1.png" id="2"]
+
+[node name="BuildingFountain" type="Node2D"]
+
+[node name="Level0" type="Node2D" parent="."]
+position = Vector2(-27, -40)
+
+[node name="FountainMain" type="Sprite2D" parent="Level0"]
+texture = ExtResource("1")
+centered = false
+
+[node name="Level1" type="Node2D" parent="."]
+position = Vector2(-27, -40)
+
+[node name="FountainMain" type="Sprite2D" parent="Level1"]
+texture = ExtResource("2")
+centered = false

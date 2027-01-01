@@ -1,0 +1,641 @@
+[gd_scene load_steps=39 format=3 uid="uid://d0ewtsffchxfm"]
+
+[ext_resource type="Script" path="res://stages/title/TitleStage.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b1dvutlrqdrx" path="res://content/village/VillageMenuParallax.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://bynyqha4khsxe" path="res://content/village/leaf.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b70egn1gg2ucu" path="res://stages/title/bg.jpg" id="4"]
+[ext_resource type="Texture2D" uid="uid://b6j0q4n76d5jf" path="res://gui/icons/ui.png" id="5"]
+[ext_resource type="FontFile" uid="uid://wtbol2s1p7mf" path="res://gui/fonts/PTSerif-Bold.ttf" id="6"]
+[ext_resource type="Texture2D" uid="uid://c3ds111lwnwxw" path="res://gui/icons/ui_xxs.png" id="7"]
+[ext_resource type="StyleBox" path="res://gui/hero_tooltip_line.tres" id="8"]
+[ext_resource type="Theme" uid="uid://fh1t0iibgapt" path="res://gui/theme.tres" id="9"]
+[ext_resource type="Texture2D" uid="uid://ble5jrfefyeuy" path="res://stages/title/logo4x.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dx1udcmshgbc6" path="res://stages/intro/bippinbitslogo_outline_bold.png" id="11"]
+[ext_resource type="AudioStream" uid="uid://cutjut0mdoh48" path="res://content/sounds/amb/amb_town_v2.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://e6oxhqqc661m" path="res://content/sounds/amb/crowdamb.mp3" id="13"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3s3sy"]
+particles_animation = true
+particles_anim_h_frames = 15
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_yvu63"]
+offsets = PackedFloat32Array(0, 0.23622, 0.776903, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_svs4t"]
+gradient = SubResource("Gradient_yvu63")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_24cqd"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(500, 300, 1)
+direction = Vector3(1, 0.2, 0)
+spread = 10.0
+initial_velocity_min = 61.05
+initial_velocity_max = 105.9
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 5.0
+linear_accel_max = 20.0
+scale_min = 0.7
+color = Color(0.513226, 0.596774, 0.50129, 1)
+color_ramp = SubResource("GradientTexture1D_svs4t")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.05
+
+[sub_resource type="Gradient" id="Gradient_bh7xs"]
+offsets = PackedFloat32Array(0, 0.160305, 0.78626, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.114315, 0.121028, 0.181452, 1, 0.79, 0.786708, 0.5925, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xe2em"]
+gradient = SubResource("Gradient_bh7xs")
+
+[sub_resource type="Environment" id="Environment_wmoji"]
+background_mode = 3
+ambient_light_source = 2
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 0.0
+glow_normalized = true
+glow_intensity = 1.0
+glow_strength = 1.29
+glow_blend_mode = 1
+adjustment_enabled = true
+adjustment_color_correction = SubResource("GradientTexture1D_xe2em")
+
+[sub_resource type="Shader" id="Shader_58ji8"]
+code = "shader_type canvas_item;
+
+uniform float vignette_intensity = 0.4;
+uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
+uniform vec4 vignette_rgb : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+
+float vignette(vec2 uv){
+	uv *= 1.0 - uv.xy;
+	float vignette = uv.x * uv.y * 15.0;
+	return pow(vignette, vignette_intensity * vignette_opacity);
+}
+
+void fragment(){
+	vec4 color = texture(SCREEN_TEXTURE, SCREEN_UV);
+	vec4 text = texture(TEXTURE, UV);
+
+	text.rgba *= (vignette_rgb.rgba);
+	text.rgba *= (1.0 - vignette(UV));
+
+	COLOR *= vec4((text.rgb)*color.rgb,text.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1pbt0"]
+shader = SubResource("Shader_58ji8")
+shader_parameter/vignette_intensity = 1.415
+shader_parameter/vignette_opacity = 1.0
+shader_parameter/vignette_rgb = Color(0, 0.0666666, 1, 0.521569)
+
+[sub_resource type="Gradient" id="Gradient_t2x4r"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bwggt"]
+gradient = SubResource("Gradient_t2x4r")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qcxpo"]
+shader = SubResource("Shader_58ji8")
+shader_parameter/vignette_intensity = 0.22
+shader_parameter/vignette_opacity = 1.0
+shader_parameter/vignette_rgb = Color(0.0113476, 0, 0.217742, 1)
+
+[sub_resource type="Shader" id="Shader_2nx77"]
+code = "shader_type canvas_item;
+uniform sampler2D noise_texture: repeat_enable, filter_linear;
+uniform float density: hint_range(0.0, 1.0) = 0.25;
+uniform vec2 speed = vec2(0.02, 0.01);
+uniform vec2 speed2 = vec2(0.02, 0.01);
+uniform float speed_multi = 0.3;
+
+uniform sampler2D fog_gradient: filter_nearest;
+
+void fragment() {
+	float size_x = float(textureSize(TEXTURE, 0).x);
+	float size_y = float(textureSize(TEXTURE, 0).y);
+	vec2 grid_uv = vec2(floor(UV.x*size_x)/size_x, floor(UV.y*size_y)/size_y);
+	vec2 uv3 = grid_uv*0.3 - speed*0.2*speed_multi * TIME;
+	float noise_detail2 = texture(noise_texture, uv3).g*0.05;
+	vec2 uv2 = grid_uv + speed*0.2*speed_multi * TIME;
+	float noise_detail = texture(noise_texture, uv2+noise_detail2).g*0.02;
+
+	vec2 uv = grid_uv + speed * TIME*speed_multi;
+	float noise = texture(noise_texture, uv+noise_detail).r;
+	vec2 uv_a = grid_uv + speed2 * TIME*speed_multi;
+	float noise2 = texture(noise_texture, uv_a+noise_detail2).r;
+	COLOR.a *= texture(fog_gradient, vec2((noise * (0.85+noise2*0.15)) * density, 0.0)).r;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_bv0pt"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xn3m4"]
+gradient = SubResource("Gradient_bv0pt")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nnfrc"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7ll1b"]
+height = 128
+seamless = true
+noise = SubResource("FastNoiseLite_nnfrc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfffg"]
+shader = SubResource("Shader_2nx77")
+shader_parameter/density = 0.868
+shader_parameter/speed = Vector2(0.05, 0.01)
+shader_parameter/speed2 = Vector2(-0.023, -0.02)
+shader_parameter/speed_multi = 0.3
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_7ll1b")
+shader_parameter/fog_gradient = SubResource("GradientTexture1D_xn3m4")
+
+[sub_resource type="Gradient" id="Gradient_vp0wu"]
+offsets = PackedFloat32Array(0.315254, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4ru78"]
+gradient = SubResource("Gradient_vp0wu")
+width = 1040
+height = 545
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0l7h"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("5")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 24.0
+expand_margin_top = 12.0
+expand_margin_right = 24.0
+expand_margin_bottom = 24.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xau0x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rhab1"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("7")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 33.0
+expand_margin_top = 12.0
+expand_margin_right = 33.0
+expand_margin_bottom = 24.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1.4, 1.4, 1.4, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ix85b"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("7")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 33.0
+expand_margin_top = 12.0
+expand_margin_right = 33.0
+expand_margin_bottom = 24.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1.4, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xvjdl"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("7")
+texture_margin_left = 42.0
+texture_margin_top = 42.0
+texture_margin_right = 42.0
+texture_margin_bottom = 48.0
+expand_margin_left = 33.0
+expand_margin_top = 12.0
+expand_margin_right = 33.0
+expand_margin_bottom = 24.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="TitleStage" type="Node"]
+script = ExtResource("1")
+
+[node name="VillageParallax" parent="." instance=ExtResource("2")]
+
+[node name="Leaves" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_3s3sy")
+position = Vector2(392, 273)
+amount = 130
+process_material = SubResource("ParticleProcessMaterial_24cqd")
+texture = ExtResource("3")
+lifetime = 8.0
+preprocess = 8.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(440, 270)
+zoom = Vector2(3, 3)
+limit_left = 0
+limit_top = 35
+limit_right = 885
+limit_bottom = 480
+limit_smoothed = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wmoji")
+
+[node name="VignetteEffect" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="TextureRect" parent="VignetteEffect"]
+auto_translate_mode = 1
+material = SubResource("ShaderMaterial_1pbt0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_bwggt")
+
+[node name="VignetteDark" type="TextureRect" parent="VignetteEffect"]
+auto_translate_mode = 1
+material = SubResource("ShaderMaterial_qcxpo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_bwggt")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+
+[node name="Background" type="TextureRect" parent="Canvas"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="w" type="Sprite2D" parent="Canvas/Background"]
+modulate = Color(1, 1, 1, 0.313726)
+material = SubResource("ShaderMaterial_jfffg")
+position = Vector2(-62, 283)
+scale = Vector2(1.92596, 1.4844)
+texture = SubResource("GradientTexture2D_4ru78")
+centered = false
+
+[node name="MainMenu" type="CenterContainer" parent="Canvas"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -394.0
+offset_top = -449.0
+offset_right = -46.0
+offset_bottom = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_vertical = 4
+
+[node name="Panel" type="PanelContainer" parent="Canvas/MainMenu"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0l7h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Canvas/MainMenu/Panel"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Canvas/MainMenu/Panel/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+
+[node name="ContinueGameButton" type="Button" parent="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_colors/icon_hover_color = Color(0.846774, 0.801613, 0.762097, 1)
+theme_override_colors/font_color = Color(0.58871, 0.556598, 0.529839, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xau0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhab1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix85b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xvjdl")
+text = "Continue"
+
+[node name="ContinueSeparator" type="HSeparator" parent="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = ExtResource("8")
+
+[node name="NewGameButton" type="Button" parent="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/icon_hover_color = Color(0.846774, 0.801613, 0.762097, 1)
+theme_override_colors/font_color = Color(0.58871, 0.556598, 0.529839, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xau0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhab1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix85b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xvjdl")
+text = "New Game"
+
+[node name="OptionsButton" type="Button" parent="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_colors/icon_hover_color = Color(0.846774, 0.801613, 0.762097, 1)
+theme_override_colors/font_color = Color(0.58871, 0.556598, 0.529839, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xau0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhab1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix85b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xvjdl")
+text = "Options"
+
+[node name="CreditsButton" type="Button" parent="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_colors/icon_hover_color = Color(0.846774, 0.801613, 0.762097, 1)
+theme_override_colors/font_color = Color(0.58871, 0.556598, 0.529839, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xau0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhab1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix85b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xvjdl")
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_colors/icon_hover_color = Color(0.846774, 0.801613, 0.762097, 1)
+theme_override_colors/font_color = Color(0.58871, 0.556598, 0.529839, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xau0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhab1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix85b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xvjdl")
+text = "Quit Game"
+
+[node name="WhatsNewArea" type="MarginContainer" parent="Canvas"]
+offset_right = 223.0
+offset_bottom = 57.0
+theme = ExtResource("9")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Canvas/WhatsNewArea"]
+layout_mode = 2
+
+[node name="VersionLabel" type="Label" parent="Canvas/WhatsNewArea/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("9")
+text = "v5"
+
+[node name="Label" type="Label" parent="Canvas"]
+visible = false
+offset_left = 1313.0
+offset_top = 50.0
+offset_right = 1854.0
+offset_bottom = 224.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 130
+text = "Tristram"
+
+[node name="TextureRect" type="TextureRect" parent="Canvas"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(500, 0)
+offset_left = 1372.0
+offset_top = 42.0
+offset_right = 1872.0
+offset_bottom = 208.5
+size_flags_horizontal = 4
+texture = ExtResource("10")
+expand_mode = 5
+
+[node name="CreditsPanel" type="ColorRect" parent="Canvas"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.649)
+
+[node name="MarginContainer" type="MarginContainer" parent="Canvas/CreditsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
+
+[node name="PanelContainer" type="PanelContainer" parent="Canvas/CreditsPanel/MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0l7h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer"]
+layout_mode = 2
+theme = ExtResource("9")
+
+[node name="Control" type="Control" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("10")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "A game by Bippinbits and Friends"
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("11")
+expand_mode = 5
+
+[node name="Label2" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Bippinbits that took part:"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "René Habermann"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Anne Hecker"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Raffaele Picca"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Luca Martinelli"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Ron Kaiser"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Moritz Schaarschmidt"
+horizontal_alignment = 1
+
+[node name="Control2" type="Control" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Label9" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Friends"
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Cameron Paxton - Music"
+horizontal_alignment = 1
+
+[node name="Label11" type="Label" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+modulate = Color(0.637097, 0.592125, 0.548515, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Martin Kvale - Sound Design & SFX"
+horizontal_alignment = 1
+
+[node name="CancelButton" type="Button" parent="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer"]
+auto_translate_mode = 1
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/icon_hover_color = Color(0.846774, 0.801613, 0.762097, 1)
+theme_override_colors/font_color = Color(0.58871, 0.556598, 0.529839, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xau0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhab1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix85b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xvjdl")
+text = "Close Credits"
+
+[node name="BlackFade" type="ColorRect" parent="Canvas"]
+unique_name_in_owner = true
+auto_translate_mode = 1
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12")
+volume_db = 12.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Ambience2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13")
+volume_db = 4.0
+autoplay = true
+bus = &"Ambience"
+
+[connection signal="pressed" from="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer/ContinueGameButton" to="." method="_on_continue_game_button_pressed"]
+[connection signal="pressed" from="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_NewGameButton_pressed"]
+[connection signal="pressed" from="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_OptionsButton_pressed"]
+[connection signal="pressed" from="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer/CreditsButton" to="." method="_on_CreditsButton_pressed"]
+[connection signal="pressed" from="Canvas/MainMenu/Panel/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
+[connection signal="pressed" from="Canvas/CreditsPanel/MarginContainer/PanelContainer/VBoxContainer/CancelButton" to="." method="_on_close_credits_pressed"]

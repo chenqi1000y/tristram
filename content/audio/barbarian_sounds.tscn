@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://bihe3s68s2jo1"]
+
+[ext_resource type="PackedScene" uid="uid://c8vgesaoh5s7j" path="res://content/audio/CharacterSounds.tscn" id="1"]
+[ext_resource type="AudioStream" uid="uid://byssiv202irqj" path="res://content/sounds/A_Sfx_Tree_Impact_01.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://cac50ugq2uy5h" path="res://content/sounds/A_Sfx_Tree_Impact_02.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://cvvloip3sfn4o" path="res://content/sounds/death.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://d2kygcwgik30i" path="res://content/sounds/flee.wav" id="5"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fhtn6"]
+random_pitch = 1.38
+random_volume_offset_db = 3.0
+streams_count = 2
+stream_0/stream = ExtResource("2")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("3")
+stream_1/weight = 1.0
+
+[node name="CharacterSounds" instance=ExtResource("1")]
+
+[node name="AttackSound" parent="." index="0"]
+stream = SubResource("AudioStreamRandomizer_fhtn6")
+volume_db = -5.782
+pitch_scale = 1.59
+max_polyphony = 1
+bus = &"Sfx"
+
+[node name="DieSound" parent="." index="4"]
+stream = ExtResource("4")
+volume_db = 9.37
+bus = &"Crit"
+
+[node name="FleeSound" parent="." index="5"]
+stream = ExtResource("5")
+volume_db = -3.279
+bus = &"Crit"

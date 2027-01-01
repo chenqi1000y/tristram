@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://ckl15ymaqfohu"]
+
+[ext_resource type="Texture2D" uid="uid://dhbkprol2cax8" path="res://gui/buttons/button_hover.png" id="1"]
+
+[resource]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("1")
+region_rect = Rect2(0, 0, 76, 40)

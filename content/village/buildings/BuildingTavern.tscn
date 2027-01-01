@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3 uid="uid://40liq0tratdg"]
+
+[ext_resource type="Texture2D" uid="uid://d0iyxj7sscvlv" path="res://content/village/buildings/tavern_main_lvl3.png" id="1"]
+[ext_resource type="Shader" path="res://content/village/buildings/BuildingChapelGlow.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://b50s7cnpvmk8n" path="res://content/village/buildings/tavern_doorglow.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://1yvdcf181h1m" path="res://content/combat/effects/smoke32x32px_sheet.png" id="4"]
+
+[sub_resource type="Gradient" id="Gradient_tvuj1"]
+colors = PackedColorArray(0.443548, 0.443548, 0.443548, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2ngcy"]
+frequency = 0.0063
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_66ft1"]
+seamless = true
+color_ramp = SubResource("Gradient_tvuj1")
+noise = SubResource("FastNoiseLite_2ngcy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7mpl"]
+shader = ExtResource("2")
+shader_parameter/fog_speed = Vector2(0.1, 0.2)
+shader_parameter/fog_scale = Vector2(1, 1)
+shader_parameter/flicker_strength = 0.1
+shader_parameter/flicker_speed = 1.0
+shader_parameter/fog = SubResource("NoiseTexture2D_66ft1")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8rfxp"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_q02oa"]
+offsets = PackedFloat32Array(0, 0.0490566, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.27, 0.22347, 0.2106, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_budyb"]
+gradient = SubResource("Gradient_q02oa")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7yka2"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(0, 3, 1)
+angle_min = -360.0
+angle_max = 360.0
+spread = 0.0
+initial_velocity_min = 5.3
+initial_velocity_max = 32.5
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(30.08, -30, 0)
+scale_min = 0.2
+scale_max = 0.3
+color = Color(1, 1, 1, 0.345098)
+color_ramp = SubResource("GradientTexture1D_budyb")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="BuildingTavern" type="Node2D"]
+
+[node name="Level0" type="Node2D" parent="."]
+
+[node name="TavernMain" type="Sprite2D" parent="Level0"]
+z_index = -1
+position = Vector2(-88, -134)
+texture = ExtResource("1")
+centered = false
+
+[node name="TavernGlow" type="Sprite2D" parent="Level0"]
+modulate = Color(1, 1, 1, 0.633)
+z_index = 1
+material = SubResource("ShaderMaterial_m7mpl")
+position = Vector2(-88, -134)
+texture = ExtResource("3")
+centered = false
+
+[node name="Smoke" type="GPUParticles2D" parent="Level0"]
+z_index = 2
+material = SubResource("CanvasItemMaterial_8rfxp")
+position = Vector2(-23, -120)
+rotation = -1.57079
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_7yka2")
+texture = ExtResource("4")
+lifetime = 4.0
+draw_order = 2

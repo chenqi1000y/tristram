@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfjkpttargn16"]
+
+[ext_resource type="Script" path="res://systems/stage/StageManager.gd" id="1"]
+[ext_resource type="Script" path="res://systems/stage/Overlay.gd" id="2"]
+
+[node name="StageManager" type="Node"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="PausedStages" type="Node" parent="."]
+
+[node name="CurrentStage" type="Node2D" parent="."]
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ScreenOverlay" type="ColorRect" parent="Canvas"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+script = ExtResource("2")

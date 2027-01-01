@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://mp6snv2mnk1g"]
+
+[ext_resource type="PackedScene" uid="uid://lmh6fev2nprl" path="res://content/combat/impacts/default_attack_vfx.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://ulnduxm1mkct" path="res://content/combat/effects/slash_glow.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x56df"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbt4h"]
+atlas = ExtResource("2")
+region = Rect2(0, 12, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3upeg"]
+atlas = ExtResource("2")
+region = Rect2(0, 24, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwxcb"]
+atlas = ExtResource("2")
+region = Rect2(0, 36, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5o63"]
+atlas = ExtResource("2")
+region = Rect2(0, 48, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug40o"]
+atlas = ExtResource("2")
+region = Rect2(0, 60, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr2jl"]
+atlas = ExtResource("2")
+region = Rect2(0, 72, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqboi"]
+atlas = ExtResource("2")
+region = Rect2(0, 84, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdyf7"]
+atlas = ExtResource("2")
+region = Rect2(0, 96, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svau7"]
+atlas = ExtResource("2")
+region = Rect2(0, 108, 28, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f63p"]
+atlas = ExtResource("2")
+region = Rect2(0, 120, 28, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ks4hj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x56df")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbt4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3upeg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwxcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5o63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug40o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr2jl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqboi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdyf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svau7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f63p")
+}],
+"loop": false,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="ImpactEffect" instance=ExtResource("1")]
+extra_scale = 2.0
+
+[node name="Effect" parent="." index="0"]
+visible = false
+modulate = Color(3, 1, 0.5, 1)
+sprite_frames = SubResource("SpriteFrames_ks4hj")
+frame = 0
+frame_progress = 0.0

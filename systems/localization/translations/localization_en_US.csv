@@ -1,0 +1,113 @@
+﻿key,en_US
+title.navbar.newgame,New Game
+pause.quitgame,Quit Game
+pause.godot,Made with Godot
+options.game.languages,Languages
+options.game.events.enableseasonal,Enable Seasonal Content
+upgrades.kwg_autoangle,nothing
+options.keybindings.restoredefault,Restore Default
+options.video.graphicsmode.borderlesswindow,Borderless Window
+options.video.settings.renderscalehint,A render scale over 1.0 (oversampling) is only used with FSR2 disabled.
+options.video.graphicsmode.window,Window
+pause.title,Pause
+upgrades.kwg_autoangle.description,nothing
+options.game.screenshake.shakeintensity,Shake Intensity
+options.video.settings,Graphic Settings
+options.audio.volumes.mastervolume,Master
+ship.type.fast,Frigate
+options.video,Video
+options.cancel,Cancel
+upgrades.cannon_quickarm,Quick Arming
+title.navbar.credits,Credits
+upgrades.steamengine_efficientburning,Efficient Burning
+upgrades.kwg_doubleload,nothing
+options.game,Game
+upgrades.kwg_shotspeed1.description,Enables firing KWG at 600 m/s.
+options.video.settings.qualitybest,Best
+upgrades.kwg_lowenergyupkeep,KWG Efficient Arming
+options.game.events.allowtelemetry,Allow Telemetry
+options.title,Options
+title.navbar.credits.close,Close
+options.keybindings.title,CONTROL MAPPING
+options.video.settings.quality,Graphics Quality
+upgrades.targetlist_entries1,Target List Entries
+upgrades.cannon_quicklock,Quick Lock
+title.navbar.quit,Quit to Desktop
+options.game.tutorials.resettutorials,Reset Tutorials
+upgrades.battery_doublebattery,Four Cell Battery
+upgrades.kwg_aimingcalculatorcountdown.description,"When using the aiming calculator for a KWG shot, a countdown will be displayed showing the time until the shot should be fired."
+options.video.settings.enablevolumetricfog,Enable Volumetric Fog
+options.keybindings.apply,Apply
+upgrades.ammoloader_primingboost.description,Prime much faster by timing the stages correctly.
+options.video.settings.enablevsync,Enable VSync
+upgrades.ammoloader_primingautofinish.description,"When the priming is finished, the round will automatically be chambered."
+upgrades.kwg_doubleload.description,nothing
+options.game.systemcursor,Use default Mouse Cursor
+options.video.settings.qualitymedium,Medium
+options.video.settings.fsr,FSR2 Upscaling
+options.video.settings.volumetricfog,Volumetric Fog
+title.navbar.updates,Updates
+upgrades.radar_broadband,nothing
+device.steamengine.title,Steam Engine
+options.input.controls.keybindings,Key Bindings
+pause.options,Options
+device.defensemissiles.title,Defense Missiles
+upgrades.cannon_quicklock.description,Locking the cannon is much faster.
+pause.quittotitlescreen,Quit to Title Screen
+device.locking.title,Locking Device
+options.game.autopause,Pause game when out of focus
+options.game.other,Other
+device.kwg.title,Kinetic Energy Penetrator (KWG)
+upgrades.ammoloader_parallelpriming.description,Start all priming stages in parallel.
+options.video.graphicsmode,Graphics Mode
+upgrades.radar_broadband.description,nothing
+upgrades.targetlist_details.description,Get additional data on each targetted ship.
+options.video.settings.renderscale,Render scale
+title.navbar.updates.close,Close
+upgrades.kwg_aimingcalculatorcountdown,Aiming Calculator Countdown
+device.radar.title,Radar
+options.audio.volumes,Volumes
+upgrades.steamengine_efficientburning.description,The steam engine will need less fuel to generate heat.
+options.video.settings.qualitylow,Low
+options.audio.volumes.soundvolume,Sound
+options.keybindings.cancel,Cancel
+title.navbar.continue,Continue
+options.video.graphicsmode.fullscreen,Fullscreen
+pause.quit.popup,"Are you sure you want to quit?
+Press again to do so."
+ship.type.attack,Destroyer
+options.game.events,Events
+upgrades.cannon_quickarm.description,Arming the KWG shot is much faster.
+pause.discord,Join us on Discord
+upgrades.radar_persistence,nothing
+options.audio,Audio
+options.audio.volumes.musicvolume,Music
+options.video.settings.enablefsr2,Enable FSR2
+upgrades.kwg_shotspeed1,KWG 600
+upgrades.ammoloader_parallelpriming,Parallel Priming
+upgrades.kwg_shotspeed2,KWG 900
+ship.type.dropship,Cruiser
+options.input,Input
+upgrades.ammoloader_quickcooldown,Better Coolant
+title.navbar.options,Options
+upgrades.kwg_shotspeed2.description,Enables firing KWG at 900 m/s.
+pause.resumegame,Resume Game
+options.input.controls.text,Plays best with Gamepad.
+upgrades.targetlist_details,Target List Details
+upgrades.ammoloader_quickcooldown.description,The cannon will cool down much faster after firing a KWG shot.
+options.ok,OK
+device.aimingcalculator.title,Aiming Calculator
+options.input.controls,Controls
+options.video.settings.qualityhigh,High
+upgrades.ammoloader_primingboost,Boosted Priming
+upgrades.kwg_lowenergyupkeep.description,"When arming the KWG, much less energy is needed to sustain the shot speed level, after the goal setting is reached."
+options.audio.volumes.ambiencevolume,Ambience
+upgrades.targetlist_entries1.description,Get 4 entries to your target list.
+upgrades.battery_doublebattery.description,"Gain another two cells for your battery, doubling it's capacity."
+options.game.screenshake,Screen Shake
+ship.type.spyballon,Spy Balloon
+device.windturbine.title,Wind Turbine
+options.game.screenshake.shakewhenmining,Shake When Mining
+options.game.tutorials,Tutorials
+upgrades.ammoloader_primingautofinish,Auto Chamber
+upgrades.radar_persistence.description,nothing
